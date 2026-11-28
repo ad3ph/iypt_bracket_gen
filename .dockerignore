@@ -1,0 +1,10 @@
+*
+!run_all.py
+ENV_PKG
+models
+!src/
+!utils/__init__.py
+!utils/check_clusters.py
+!utils/check_fu.py
+**/__pycache__
+reinf.py

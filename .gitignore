@@ -7,3 +7,9 @@ main*.py
 results*.txt
 /utils/log.txt
 /utils/test_history/
+.vscode
+.venv
+results
+ENV_PKG
+models
+temp_gen_*

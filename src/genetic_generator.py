@@ -1,4 +1,4 @@
-from random import randint
+from random import randint, sample
 from copy import deepcopy
 
 
@@ -22,8 +22,8 @@ def make_swap(decoded_list, fight_idx=None, swap_idxs=None):
     if fight_idx is None:
         fight_idx = randint(0, len(dec_lst) - 1)
     if swap_idxs is None:
-        swap_idxs = [randint(0, len(dec_lst[fight_idx]) // 2),
-                     randint(len(dec_lst[fight_idx]) // 2 + 1, len(dec_lst[fight_idx]) - 1)]
+        # any two distinct positions of the fight
+        swap_idxs = sample(range(len(dec_lst[fight_idx])), 2)
     dec_lst[fight_idx][swap_idxs[0]], dec_lst[fight_idx][swap_idxs[1]] = \
         dec_lst[fight_idx][swap_idxs[1]], dec_lst[fight_idx][swap_idxs[0]]
     return dec_lst

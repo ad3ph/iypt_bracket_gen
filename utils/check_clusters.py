@@ -65,14 +65,20 @@ def main(filename):
         print(f'Bracket {idx if idx else "recommended"}: found {len(clusters)} clusters: {"; ".join(report)}')
 
 if __name__ == '__main__':
-    import argparse
+    # import argparse
 
-    parser = argparse.ArgumentParser(
-                        prog='ProgramName',
-                        description='What the program does',
-                        epilog='Text at the bottom of help')
-    parser.add_argument('filename')
-    args = parser.parse_args()
+    # parser = argparse.ArgumentParser(
+    #                     prog='ProgramName',
+    #                     description='What the program does',
+    #                     epilog='Text at the bottom of help')
+    # parser.add_argument('filename')
+    # args = parser.parse_args()
     # test_filename = 'results_19t_4f.txt'
-    main(args.filename)
-    # print(check_bracket([[[8, 18, 5, 14], [3, 12, 9], [1, 10, 17]], [[9, 15, 1, 6], [19, 4, 5], [11, 13, 14]]], 2, 19))
+    # main(args.filename)
+    print(check_bracket([
+    [[1, 7, 13],  [2, 8, 14],  [3, 9, 15],  [4, 10, 16], [5, 11, 17], [6, 12, 18]],
+    [[15, 6, 11], [16, 1, 12], [17, 2, 7],  [18, 3, 8],  [13, 4, 9],  [14, 5, 10]],
+    [[9, 18, 5],  [10, 13, 6], [11, 14, 1], [12, 15, 2], [7, 16, 3],  [8, 17, 4]],
+    [[4, 12, 14], [5, 7, 15],  [6, 8, 16],  [1, 9, 17],  [2, 10, 18], [3, 11, 13]],
+    [[17, 3, 10], [18, 4, 11], [13, 5, 12], [14, 6, 7],  [15, 1, 8],  [16, 2, 9]],
+], 5, 18))
