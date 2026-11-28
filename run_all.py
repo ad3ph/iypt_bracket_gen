@@ -78,9 +78,9 @@ def main(argv=None):
     par = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     par.add_argument('--teams', type=int, nargs=2, default=[6, 59], metavar=('MIN', 'MAX'),
                      help='team counts, inclusive (default: 6 59)')
-    par.add_argument('--fights', type=int, nargs=2, default=[3, 5], metavar=('MIN', 'MAX'),
-                     help='fight counts, inclusive (default: 3 5)')
-    par.add_argument('--attempts', type=int, default=100000, help='attempts per (T, F) (default: 100000)')
+    par.add_argument('--fights', type=int, nargs=2, default=[2, 5], metavar=('MIN', 'MAX'),
+                     help='fight counts, inclusive (default: 2 5)')
+    par.add_argument('--attempts', type=int, default=200000, help='attempts per (T, F) (default: 100000)')
     par.add_argument('--nbest', type=int, default=5, help='how many best Fu to list (default: 5)')
     par.add_argument('--workers', type=int, default=os.cpu_count(),
                      help='parallel threads (default: all CPU cores)')

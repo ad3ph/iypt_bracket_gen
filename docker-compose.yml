@@ -13,5 +13,5 @@ services:
     entrypoint: ["bash", "-o", "pipefail", "-c",
                  "python run_all.py --out-dir /results \"$$@\" 2>&1 | tee -a /results/run.log", "--"]
     # run_all.py arguments; add e.g. "--teams", "6", "59", "--fights", "2", "5", "--seed", "1", "--workers", "32"
-    command: ["--teams", "10", "12"]
+    command: []
     restart: "no"
