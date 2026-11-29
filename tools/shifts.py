@@ -2,13 +2,16 @@
 
 Teams are split into 3 groups of R = T // 3 teams.  In fight 0 team k of every
 group plays in room k; in fight f >= 1 team k of group g plays in room
-(k + D_g[f-1]) % R, where D_g is a permutation (of length F-1) of `allowed`.
+(k + D_g[f-1]) % R, where D_g is a sequence of F-1 shifts from `allowed`.
+`allowed` is {1, ..., R-1} (shift 0 is never used). When R >= F each D_g is a
+permutation of `allowed` (all shifts distinct); when R < F there are not enough
+distinct shifts, so the same shift is allowed to repeat.
 
 Instead of building and scoring all len(perms)**3 brackets one by one, the Fu
 metric is decomposed exactly:
   * a team's room in every fight depends only on its own group's shifts, so
-    room-visit statistics depend only on that group's permutation;
-  * whether two teams meet depends only on the two groups' permutations, so the
+    room-visit statistics depend only on that group's shifts;
+  * whether two teams meet depends only on the two groups' shifts, so the
     meets excess is a sum of per-group-pair terms;
   * every room always holds exactly one team of each group (shifts are
     bijections within a group), so all rooms have 3 teams and team positions
@@ -20,7 +23,7 @@ branch-and-bound search finds the best combo without building the full
 import argparse
 import sys
 from datetime import datetime
-from itertools import permutations
+from itertools import permutations, product
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -59,12 +62,22 @@ def rotate_roles(br_list, T, F):
 
 
 def solve(T, F):
-    """Best shift bracket for T teams and F fights."""
+    """Best shift bracket for T teams and F fights.
+
+    Shift values are taken from {1, ..., R-1} (never 0). When R >= F each group
+    uses a permutation of distinct shifts; when R < F shifts may repeat.
+    """
     R = T // 3  # rooms == teams per group
     assert T % 3 == 0, "shift construction needs T divisible by 3"
-    allowed = range(1, R)
+    allowed = range(1, R)  # shift 0 is never used
 
-    perms = np.array(list(permutations(allowed, F - 1)), dtype=np.int64)  # (P, F-1)
+    # D_g is a permutation of `allowed` when there are enough distinct shifts
+    # (R >= F); otherwise the same shifts are allowed to repeat.
+    n_shifts = F - 1
+    if n_shifts <= len(allowed):
+        perms = np.array(list(permutations(allowed, n_shifts)), dtype=np.int64)  # (P, F-1)
+    else:
+        perms = np.array(list(product(allowed, repeat=n_shifts)), dtype=np.int64)
     P = len(perms)
 
     # rooms[p, f, k]: room of team k of a group using permutation p in fight f
@@ -180,7 +193,8 @@ def solve(T, F):
 def main(argv=None):
     par = argparse.ArgumentParser(description=__doc__ + """
 Writes one report pair <out-dir>/<T>t_<F>f.{json,txt} per T (see src/report.py).
-T not divisible by 3 is skipped. Memory grows like P**2, P = (T/3 - 1)! / (T/3 - F)!.
+T not divisible by 3 is skipped. P = (R-1)! / (R-F)! for R >= F (distinct
+shifts), otherwise P = (R-1)**(F-1) (shifts may repeat); memory grows like P**2.
 
 Default --out-dir: reports/gen_shifts_3n_<dd.mm.yy>.
 
@@ -205,8 +219,8 @@ Examples:
         for T in range(args.teams[0], args.teams[-1] + 1):
             if T % 3:
                 continue
-            if T // 3 < F:
-                print(f"T = {T}, F = {F}: not enough rooms for {F} distinct shifts, skipped")
+            if T // 3 == 1 and F > 1:
+                print(f"T = {T}, F = {F}: only one room and shift 0 is not allowed, skipped")
                 continue
             path = args.out_dir / f"{T}t_{F}f.json"
             if path.exists() and not args.overwrite:

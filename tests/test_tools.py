@@ -96,6 +96,29 @@ class ToolsTest(unittest.TestCase):
         self.assertEqual((rep['T'], rep['F'], rep['method'], rep['fu']), (15, 4, 'shifts', 7.5))
         self.assertEqual(len(rep['provenance']['shifts']), 3)
 
+    def test_shifts_repeat_when_not_enough_teams(self):
+        # fallback: R = 3 < F = 5, so the 4 shifts per group must be drawn from {1, 2}
+        quiet(shifts.main, '--teams', '9', '--fights', '5', '--out-dir', str(self.tmp / 'rep'))
+        rep, = load_dir(self.tmp / 'rep')
+        self.assertEqual((rep['T'], rep['F'], rep['method']), (9, 5, 'shifts'))
+        self.assertEqual(len(rep['provenance']['shifts']), 3)
+        for d in rep['provenance']['shifts']:
+            self.assertEqual(len(d), 4)
+            self.assertTrue(set(d) <= {1, 2})
+            self.assertLess(len(set(d)), len(d))  # some shift must repeat
+
+        # old behavior unchanged: R = 3 == F = 3, shifts stay distinct
+        quiet(shifts.main, '--teams', '9', '--fights', '3', '--out-dir', str(self.tmp / 'old'))
+        old, = load_dir(self.tmp / 'old')
+        self.assertEqual((old['T'], old['F'], old['method']), (9, 3, 'shifts'))
+        for d in old['provenance']['shifts']:
+            self.assertEqual(sorted(d), [1, 2])
+
+        # T = 3 (R = 1) with F > 1 has no nonzero shift, so it is still skipped
+        paths = quiet(shifts.main, '--teams', '3', '--fights', '2', '--out-dir', str(self.tmp / 'r1'))
+        self.assertEqual(paths, [])
+        self.assertFalse((self.tmp / 'r1').exists())
+
     def test_legacy_txt_roundtrip_convert_merge_compare(self):
         gen(self.tmp / 'g', '--teams', '7', '8', '--fights', '3')
         legacy = self.tmp / 'old.txt'  # old multi-entry layout = concatenated .txt reports
