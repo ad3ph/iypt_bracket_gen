@@ -91,7 +91,7 @@ The representation of a bracket in code is a Bracket class wrapper around a nest
 ```
 
 # Main metric - Fu coefficient
-The Fu coefficient (pronounced as 'foo', from Russian _фу_ - _yuk_, an expression of disgust) is introduced as a metric for a bracket showing how bad the bracket is in fulfilling the optimization criteria.
+The Fu coefficient (pronounced as 'foo', from Russian _фу_ - _yuk_ or _ew_, an expression of disgust) is introduced as a metric for a bracket showing how bad the bracket is in fulfilling the optimization criteria.
 ## Calculation method
 :triangular_flag_on_post: **Status**: criteria A, B, C, D, E are supported currently.
 
