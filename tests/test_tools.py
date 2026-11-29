@@ -23,7 +23,7 @@ import merge  # noqa: E402
 import shifts  # noqa: E402
 import table  # noqa: E402
 from src import params  # noqa: E402
-from src.report import FORMAT, load_dir, make_report, parse_legacy_txt, render_txt  # noqa: E402
+from src.report import FORMAT, load_dir, load_report, make_report, parse_legacy_txt, render_txt  # noqa: E402
 
 
 def quiet(fn, *args):
@@ -70,14 +70,14 @@ class ToolsTest(unittest.TestCase):
                          "Consequent 4TF", "Calibrated coefficients:", "Clusters: found"):
                 self.assertIn(part, txt)
 
-    def test_keep_3k_and_resume(self):
-        gen(self.tmp, '--teams', '9', '--fights', '2', '--keep-3k')
+    def test_keep_3n_and_resume(self):
+        gen(self.tmp, '--teams', '9', '--fights', '2', '--keep-3n')
         path = self.tmp / '9t_2f.json'
         before = path.read_text()
         path.write_text(before.replace('"seed": 1', '"seed": 1 '))  # marker: must not be rewritten
-        gen(self.tmp, '--teams', '9', '--fights', '2', '--keep-3k')
+        gen(self.tmp, '--teams', '9', '--fights', '2', '--keep-3n')
         self.assertNotEqual(path.read_text(), before)
-        gen(self.tmp, '--teams', '9', '--fights', '2', '--keep-3k', '--overwrite')
+        gen(self.tmp, '--teams', '9', '--fights', '2', '--keep-3n', '--overwrite')
         self.assertEqual(path.read_text(), before)
 
     def test_big_matrix_not_summarized(self):
@@ -124,12 +124,42 @@ class ToolsTest(unittest.TestCase):
         (self.tmp / 'h').mkdir()
         (self.tmp / 'h' / 'year_7t_2f.json').write_text(json.dumps(hist))
         quiet(table.main, str(self.tmp / 'h'), '--vs', str(self.tmp / 'g'), '-o', str(self.tmp / 't.csv'))
-        r, = csv.DictReader((self.tmp / 't.csv').open())
+        r, = csv.DictReader((self.tmp / 't.csv').read_text().splitlines())
         vs = json.loads((self.tmp / 'g' / '7t_2f.json').read_text())
         self.assertEqual((r['name'], r['T'], r['F'], float(r['fu'])), ('year_7t_2f', '7', '2', hist['fu']))
         self.assertEqual((r['vs_name'], float(r['vs_fu'])), ('7t_2f', vs['fu']))
         self.assertEqual(float(r['meets']), hist['calibrated']['meets'])
         self.assertAlmostEqual(float(r['fu_diff']), hist['fu'] - vs['fu'])
+
+    def test_partial_report_without_fu(self):
+        bare = self.tmp / 'iypt1991.json'  # two-team fights: 3 rooms for 7 teams
+        bare.write_text(json.dumps([[[1, 4, 7], [2, 5], [3, 6]], [[3, 5, 1], [4, 2], [7, 6]]]))
+        quiet(convert.main, str(bare), '--out-dir', str(self.tmp / 'h'), '--prefix-source')
+        path = self.tmp / 'h' / 'iypt1991_7t_2f.json'
+        rep = load_report(path)
+        for key in ('fu', 'fu_params', 'coefficients', 'calibrated', 'per_team'):
+            self.assertNotIn(key, rep)
+        self.assertIn('3 rooms', rep['fu_error'])
+        self.assertEqual((rep['T'], rep['F'], rep['rooms']), (7, 2, 3))
+        self.assertEqual((rep['meets_matrix'][0][3], rep['meets_matrix'][0][1]), (1, 0))  # 1-4 met, 1-2 never
+        self.assertEqual(quiet(check.main, str(path)), 0)
+
+        # the txt converts back to the same report (apart from its source)
+        quiet(convert.main, str(path.with_suffix('.txt')), '--out-dir', str(self.tmp / 'r'))
+        back = load_report(self.tmp / 'r' / '7t_2f.json')
+        self.assertEqual({**back, 'provenance': None}, {**rep, 'provenance': None})
+
+        # merge skips it, table leaves its Fu empty
+        quiet(merge.main, str(self.tmp / 'h'), '--out-dir', str(self.tmp / 'm'))
+        self.assertEqual(load_dir(self.tmp / 'm'), [])
+        quiet(table.main, str(self.tmp / 'h'), '-o', str(self.tmp / 't.csv'))
+        r, = csv.DictReader((self.tmp / 't.csv').read_text().splitlines())
+        self.assertEqual((r['fu'], r['meets']), ('', ''))
+        self.assertEqual(r['fu_error'], rep['fu_error'])
+
+        rep['fu_error'] = 'edited'  # stored values are checked
+        path.write_text(json.dumps(rep))
+        self.assertEqual(quiet(check.main, str(path)), 1)
 
     def test_check_detects_tampering(self):
         gen(self.tmp, '--teams', '7', '--fights', '2')

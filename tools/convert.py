@@ -2,10 +2,10 @@
 """Convert brackets from any supported file into report pairs <T>t_<F>f.{json,txt}.
 
 Inputs (files or directories, never modified):
-  * old multi-entry .txt outputs (output_genetic_*.txt, *_yunosov_shifts.txt);
+  * old multi-entry .txt outputs (output_genetic_*.txt, *_shifts.txt);
     the Fu written in them must match the recomputed one;
   * old main.py results_<T>t_<F>f.txt (their recommended bracket);
-  * bare bracket .json files (a nested list), e.g. brackets_history/*/*.json;
+  * bare bracket .json files (a nested list), e.g. real brackets iypt<year>.json;
   * report .json files (to re-render their .txt).
 
 The same (T, F) found twice keeps the lower Fu (the first one on ties).
@@ -13,8 +13,12 @@ Brackets that cannot be evaluated (e.g. historical ones with more rooms than
 T // 3) are skipped with a warning.
 
 Examples:
-    python tools/convert.py compare_outputs/final_*.txt --out-dir reports/final
-    python tools/convert.py brackets_history/iypt_brackets_all_years --out-dir reports/iypt_history --prefix-source
+    python tools/convert.py old/output_genetic_6--59_*f.txt --out-dir 'reports/gen_opt_!3n_200k_28.11.26'
+    python tools/convert.py iypt_brackets_all_years/ --out-dir reports/iypt_history --prefix-source
+
+Sources that are no longer in the repo can be read from git: every report in
+reports/ was converted from commit b381fb1, its provenance.source is
+"b381fb1:<path>" and `git show b381fb1:<path>` prints the original.
 """
 import argparse
 import sys

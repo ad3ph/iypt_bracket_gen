@@ -4,8 +4,8 @@ Bracket generator for IYPT. Intellectual Genetic Optimization Algorithm
 ## Quick start
 ```bash
 python3 -m venv .venv && .venv/bin/pip install -r requirements.txt   # Python 3.14
-.venv/bin/python tools/generate.py --teams 20 --fights 5 --attempts 1000 --out-dir reports/try
-.venv/bin/python tools/check.py reports/try/20t_5f.json
+.venv/bin/python tools/generate.py --teams 20 --fights 5 --attempts 1000   # -> reports/gen_opt_!3n_1k_<dd.mm.yy>/
+.venv/bin/python tools/check.py reports/final_merged_29.11.26/20t_5f.json
 ```
 
 ## Tools
@@ -14,46 +14,50 @@ Every tool is a plain script in `tools/`, run from the repo root as
 
 | tool | what it does | example |
 |---|---|---|
-| `generate.py` | genetic optimizer, best bracket for every (T, F); skips 3k unless `--keep-3k`; resumable | `tools/generate.py --teams 6 59 --fights 2 5 --out-dir reports/run1` |
+| `generate.py` | genetic optimizer, best bracket for every (T, F); skips 3n unless `--keep-3n`; resumable | `tools/generate.py --teams 6 59 --fights 2 5` |
 | `shifts.py` | exact search over "shift" brackets, T divisible by 3 | `tools/shifts.py --teams 15 42 --fights 5` |
-| `check.py` | evaluate brackets, print the Fu report, verify stored values (exit 1 on mismatch) | `tools/check.py reports/best --short` |
-| `convert.py` | old outputs / bare bracket json → reports | `tools/convert.py compare_outputs/final_*.txt --out-dir reports/final` |
-| `merge.py` | best (lowest Fu) report for every (T, F) out of several dirs | `tools/merge.py reports/final reports/shifts_yunosov --out-dir reports/best` |
-| `table.py` | reports → CSV (Fu + calibrated coefficients per row); `--vs DIR` adds the same-(T, F) report of DIR, e.g. history vs generated | `tools/table.py reports/iypt_history --vs reports/best -o history_vs_best.csv` |
-| `compare.py` | per (T, F): same Fu? same bracket up to renaming of teams (and rooms)? | `tools/compare.py reports/genetic_local reports/genetic_serge` |
+| `check.py` | evaluate brackets, print the Fu report, verify stored values (exit 1 on mismatch) | `tools/check.py reports/final_merged_29.11.26 --short` |
+| `convert.py` | old outputs / bare bracket json → reports | `tools/convert.py iypt_brackets_all_years/ --out-dir reports/iypt_history --prefix-source` |
+| `merge.py` | best (lowest Fu) report for every (T, F) out of several dirs | `tools/merge.py 'reports/final_gen_opt_!3n_200k_28.11.26' reports/final_gen_shifts_3n_unrestricted_28.11.26 --out-dir reports/final_merged_29.11.26` |
+| `table.py` | reports → CSV (Fu + calibrated coefficients per row); `--vs DIR` adds the same-(T, F) report of DIR | `tools/table.py reports/iypt_history --vs reports/final_merged_29.11.26 -o history_vs_merged.csv` |
+| `compare.py` | per (T, F): same Fu? same bracket up to renaming of teams (and rooms)? | `tools/compare.py reports/demo_gen_opt_all_500_01.07.26 reports/final_merged_29.11.26` |
 
 Tests: `.venv/bin/python -m unittest -v`. Docker (full `generate.py` run on a server):
-`docker compose up --build -d`, reports appear in `./results`.
+`docker compose up --build -d`; reports appear in `./reports/gen_opt_...` (or `--out-dir`),
+the progress log in `./reports/docker_run.log`.
 
 ## Brackets report
 One file pair per (T, F) in a report directory: `<T>t_<F>f.json` (machine-readable,
 the source of truth) and `<T>t_<F>f.txt` (rendered from it; the same layout as the old
 `output_genetic_*.txt` entries, so concatenated .txt files are the old format).
 The json holds `T, F, rooms, fu, bracket, method` (`genetic` / `shifts` / `imported`),
-`provenance` (attempts, seed, best Fu, median Fu, shifts, source, ...), `fu_params`,
+`provenance` (attempts, seed, best Fu, median Fu, shifts, source, merged_from, ...), `fu_params`,
 `coefficients`, `calibrated`, `per_team` statistics, `clusters` and `meets_matrix`;
 see the docstring of [src/report.py](src/report.py) for every field.
 Everything derived from the bracket is recomputed and checked whenever a report is loaded.
+A bracket the Fu metric cannot evaluate (real ones with two-team fights, e.g. IYPT 1991, 2020)
+gets a partial report: no `fu`, `fu_params`, `coefficients`, `calibrated`, `per_team`, but
+`fu_error` with the reason; `merge.py` skips it, `table.py` leaves its Fu columns empty.
 
-`reports/` holds the existing results converted to this format (originals are untouched):
+### `reports/`
+Folder names: `<status>_<how>_<teams>_<attempts>_<dd.mm.yy>`; status `final` / `demo`
+(new runs get none until you rename them), how `gen_opt` (genetic optimizer), `gen_shifts`
+(shift search) or `merged`, teams `all`, `!3n` (no multiples of 3) or `3n` (only them).
+Quote names with `!` in a shell: `'reports/final_gen_opt_!3n_200k_28.11.26'`.
 
-| dir | from |
-|---|---|
-| `best` | `merge.py final shifts_yunosov`: best known bracket for every (T, F) |
-| `final` | `compare_outputs/final_*.txt` |
-| `genetic_local`, `genetic_serge` | `compare_outputs/{local,serge}/` |
-| `genetic_utils` | `utils/output_genetic_*.txt` |
-| `shifts_yunosov` | `utils/5f_*_yunosov_shifts.txt` |
-| `iypt_new_brackets` | `brackets_history/iypt_new_brackets/results_*.txt` (old `main.py` runs) |
-| `iypt_history` | `brackets_history/iypt_brackets_all_years/` (real IYPT brackets; 1988, 1989, 1991, 2020 cannot be evaluated) |
+| dir | what | converted from (`git show <source>`) |
+|---|---|---|
+| `final_merged_29.11.26` | best known bracket for every (T, F), F = 2..5: `merge.py` of the two below | |
+| `final_gen_opt_!3n_200k_28.11.26` | genetic, 200k attempts, T = 7..59 without 3n, F = 2..5 | `b381fb1:compare_outputs/final_6--59_*f.txt` |
+| `final_gen_shifts_3n_unrestricted_28.11.26` | shift search, T = 15..57 (3n), F = 5 | `b381fb1:utils/5f_*_yunosov_shifts.txt` |
+| `demo_gen_opt_all_500_01.07.26` | genetic (old `main.py`), 500 attempts, T = 6..40, F = 2..5 | `b381fb1:brackets_history/iypt_new_brackets/results_*.txt` |
+| `iypt_history` | real IYPT brackets 1990–2025 (1988, 1989 have no regular fights; 1991, 2020 have no Fu) | `b381fb1:brackets_history/iypt_brackets_all_years/` |
 
 ## Fu parameters
 The calibration coefficients and weights are defined **only** in [src/params.py](src/params.py).
 They are frozen and fingerprinted: editing them without updating `FU_PARAMS_ID` makes every
 tool fail at start, and every report stores the fingerprint, so `check.py` rejects reports
 computed with other parameters.
-
-`legacy/` keeps superseded scripts (old `main.py`, pure-Python generator and swap); they are not maintained.
 
 # Definitions
 A bracket is a table of teams participating in each room and in each physics fight.

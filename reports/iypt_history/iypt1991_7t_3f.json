@@ -1,0 +1,26 @@
+{
+  "format": "iypt-bracket-report/1",
+  "T": 7,
+  "F": 3,
+  "rooms": 3,
+  "bracket": [
+    [[1, 4, 7], [2, 5], [3, 6]],
+    [[3, 5, 1], [4, 2], [7, 6]],
+    [[5, 6, 2], [1, 4], [7, 3]]
+  ],
+  "method": "imported",
+  "provenance": {
+    "source": "b381fb1:brackets_history/iypt_brackets_all_years/iypt1991.json"
+  },
+  "fu_error": "3 rooms in a fight, the Fu metric supports at most T // 3 = 2 (rooms of 2 teams)",
+  "clusters": [[1, 2], [3, 4], [5, 7]],
+  "meets_matrix": [
+    [0, 0, 1, 2, 1, 0, 1],
+    [0, 0, 0, 1, 2, 1, 0],
+    [1, 0, 0, 0, 1, 1, 1],
+    [2, 1, 0, 0, 0, 0, 1],
+    [1, 2, 1, 0, 0, 1, 0],
+    [0, 1, 1, 0, 1, 0, 1],
+    [1, 0, 1, 1, 0, 1, 0]
+  ]
+}

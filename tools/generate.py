@@ -3,17 +3,21 @@
 
 For every F in --fights and T in --teams runs --attempts optimization attempts
 and writes the best bracket as a report pair <out-dir>/<T>t_<F>f.{json,txt}
-(see src/report.py). Multiples of 3 are skipped unless --keep-3k is given
+(see src/report.py). Multiples of 3 are skipped unless --keep-3n is given
 (tools/shifts.py finds exact brackets for them).
 
 Reports are written one by one; pairs already present in --out-dir are skipped,
 so an interrupted run is resumed by rerunning the same command (--overwrite
 recomputes them).
 
+Default --out-dir: reports/gen_opt_<all|!3n>_<attempts>_<dd.mm.yy>, e.g.
+reports/gen_opt_!3n_200k_28.11.26 (all = with multiples of 3, !3n = without).
+Quote such names in a shell: '!' starts history expansion in interactive bash.
+
 Examples:
     python tools/generate.py                                    # T = 6..59, F = 2..5
     python tools/generate.py --teams 20 --fights 5 --attempts 1000
-    python tools/generate.py --teams 15 30 --fights 4 5 --out-dir reports/try1 --seed 1
+    python tools/generate.py --teams 15 30 --fights 4 5 --out-dir 'reports/demo_gen_opt_!3n_1k_29.11.26' --seed 1
 """
 import argparse
 import os
@@ -63,6 +67,15 @@ def genetic_report(T, F, attempts, seed, best, all_fu):
     return make_report(best[0].as_list, "genetic", provenance, T, F, expected_fu=best[0].fu)
 
 
+def short_count(n):
+    """200000 -> 200k, 1000000 -> 1M, 500 -> 500."""
+    if n >= 10 ** 6 and n % 10 ** 6 == 0:
+        return f"{n // 10 ** 6}M"
+    if n >= 1000 and n % 1000 == 0:
+        return f"{n // 1000}k"
+    return str(n)
+
+
 def inclusive_range(values):
     if len(values) not in (1, 2):
         raise SystemExit("--teams / --fights: give one value or MIN MAX")
@@ -75,7 +88,7 @@ def main(argv=None):
                      help='T or T_MIN T_MAX, inclusive (default: 6 59)')
     par.add_argument('--fights', type=int, nargs='+', default=[2, 5], metavar='F',
                      help='F or F_MIN F_MAX, inclusive (default: 2 5)')
-    par.add_argument('--keep-3k', action='store_true', help='also run T divisible by 3')
+    par.add_argument('--keep-3n', action='store_true', help='also run T divisible by 3')
     par.add_argument('--attempts', type=int, default=200000, help='attempts per (T, F) (default: 200000)')
     par.add_argument('--nbest', type=int, default=5, help='how many best Fu to list (default: 5)')
     par.add_argument('--workers', type=int, default=os.cpu_count(),
@@ -83,20 +96,21 @@ def main(argv=None):
     par.add_argument('--seed', type=int, default=None,
                      help='base seed for reproducible runs (default: random)')
     par.add_argument('--out-dir', type=Path, default=None,
-                     help='where to write the reports (default: reports/genetic_<date>_<time>)')
+                     help='where to write the reports (default: reports/gen_opt_<all|!3n>_<attempts>_<dd.mm.yy>)')
     par.add_argument('--overwrite', action='store_true', help='recompute reports already in --out-dir')
     args = par.parse_args(argv)
 
     teams, fights = inclusive_range(args.teams), inclusive_range(args.fights)
-    out_dir = args.out_dir or ROOT / 'reports' / datetime.now().strftime('genetic_%Y%m%d_%H%M%S')
+    out_dir = args.out_dir or ROOT / 'reports' / (f"gen_opt_{'all' if args.keep_3n else '!3n'}_"
+                                                   f"{short_count(args.attempts)}_{datetime.now():%d.%m.%y}")
     numba.set_num_threads(min(args.workers, numba.config.NUMBA_NUM_THREADS))
     base_seed = args.seed if args.seed is not None else random.randrange(2 ** 31)
-    todo = [(T, F) for F in fights for T in teams if args.keep_3k or T % 3]
-    print(f"T = {teams.start}..{teams.stop - 1}{'' if args.keep_3k else ' (3k skipped)'}, "
+    todo = [(T, F) for F in fights for T in teams if args.keep_3n or T % 3]
+    print(f"T = {teams.start}..{teams.stop - 1}{'' if args.keep_3n else ' (3n skipped)'}, "
           f"F = {fights.start}..{fights.stop - 1}, {args.attempts} attempts each, "
           f"{numba.get_num_threads()} threads, base seed {base_seed} -> {out_dir}")
     if not todo:
-        print("nothing to do (multiples of 3 are skipped, pass --keep-3k)")
+        print("nothing to do (multiples of 3 are skipped, pass --keep-3n)")
 
     paths = []
     for T, F in todo:

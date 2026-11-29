@@ -1,17 +1,18 @@
 # docker compose up --build -d     -> full run (tools/generate.py), container exits when done
 # docker compose logs -f           -> progress
-# Results: ./results/<T>t_<F>f.{json,txt} (+ ./results/run.log); rerun the same command to resume
+# Reports: ./reports/gen_opt_<all|!3n>_<attempts>_<dd.mm.yy>/<T>t_<F>f.{json,txt} (or --out-dir),
+# progress log: ./reports/docker_run.log. Rerun the same command to resume an interrupted run.
 services:
-  run_all:
+  generate:
     build: .
     image: iypt-bracket-gen
-    # files in ./results are owned by you, not root (export UID GID if yours aren't 1000)
+    # files in ./reports are owned by you, not root (export UID GID if yours aren't 1000)
     user: "${UID:-1000}:${GID:-1000}"
     volumes:
-      - ./results:/results
-    # progress log is also kept in ./results/run.log
+      - ./reports:/app/reports
     entrypoint: ["bash", "-o", "pipefail", "-c",
-                 "python tools/generate.py --out-dir /results \"$$@\" 2>&1 | tee -a /results/run.log", "--"]
-    # tools/generate.py arguments; add e.g. "--teams", "6", "59", "--fights", "2", "5", "--seed", "1", "--workers", "32"
+                 "python tools/generate.py \"$$@\" 2>&1 | tee -a reports/docker_run.log", "--"]
+    # tools/generate.py arguments; add e.g. "--teams", "6", "59", "--fights", "2", "5", "--seed", "1",
+    # "--workers", "32", "--out-dir", "reports/final_gen_opt_!3n_200k_28.11.26"
     command: []
     restart: "no"

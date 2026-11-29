@@ -8,9 +8,9 @@ recomputed; any mismatch, or a report made with different Fu parameters,
 is an error (exit code 1).
 
 Examples:
-    python tools/check.py reports/final/20t_5f.json          # full text report
-    python tools/check.py reports/final --short              # one line per bracket
-    python tools/check.py my_bracket.json --json             # full json report to stdout
+    python tools/check.py reports/final_merged_29.11.26/20t_5f.json     # full text report
+    python tools/check.py reports/final_merged_29.11.26 --short         # one line per bracket
+    python tools/check.py my_bracket.json --json                 # full json report to stdout
 """
 import argparse
 import sys
@@ -48,7 +48,8 @@ def main(argv=None):
         for rep in reports:
             if args.short:
                 cl = rep["clusters"]
-                print(f"{path}: T = {rep['T']}, F = {rep['F']}, Fu = {rep['fu']}, {rep['method']}, "
+                fu = rep['fu'] if 'fu' in rep else f"n/a ({rep['fu_error']})"
+                print(f"{path}: T = {rep['T']}, F = {rep['F']}, Fu = {fu}, {rep['method']}, "
                       f"clusters {[len(c) for c in cl]}  OK")
             elif args.json:
                 print(dumps(rep), end="")

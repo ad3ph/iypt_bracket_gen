@@ -1,9 +1,5 @@
 __pycache__/
 .vscode
 .venv
-# docker compose output, old main.py outputs and scratch files in the repo root
-/results
-/results_*.txt
-/temp_gen_*
-# old clone of this repo (nested git repository)
-/brackets_history/iypt_bracket_gen/
+# docker compose progress log
+/reports/docker_run.log

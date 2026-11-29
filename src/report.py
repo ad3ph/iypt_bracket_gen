@@ -25,6 +25,12 @@ JSON fields (format "iypt-bracket-report/1"):
 
 Everything except bracket / method / provenance is derived from the bracket and
 recomputed (and checked) whenever a report is loaded.
+
+Partial reports: a bracket the Fu metric cannot evaluate (e.g. a real IYPT
+bracket with two-team fights, i.e. more rooms than T // 3) is kept with
+format, T, F, rooms (as in the bracket), bracket, method, provenance, fu_error
+(why), clusters and meets_matrix only; there is no fu, fu_params,
+coefficients, calibrated or per_team. Tools that rank by Fu skip them.
 """
 import ast
 import contextlib
@@ -48,8 +54,12 @@ class ReportError(ValueError):
     pass
 
 
+class NotEvaluable(ReportError):
+    """The Fu metric cannot evaluate this bracket (see make_partial_report)."""
+
+
 # ---------------------------------------------------------------------------
-# clusters (formerly utils/check_clusters.py, same greedy algorithm)
+# clusters (same greedy algorithm as the old utils/check_clusters.py)
 # ---------------------------------------------------------------------------
 
 def _never_play_together(test_team, list_of_teams, bracket):
@@ -92,6 +102,56 @@ def _bracket_obj(bracket, T, F):
     return br
 
 
+def _not_evaluable_reasons(bracket, T):
+    """Why FuMetric cannot evaluate a bracket ([] if it can)."""
+    max_rooms = max(len(fight) for fight in bracket)
+    if max_rooms <= T // 3:
+        return []
+    why = f"{max_rooms} rooms in a fight, the Fu metric supports at most T // 3 = {T // 3}"
+    small = sorted({len(room) for fight in bracket for room in fight if len(room) < 3})
+    if small:
+        why += f" (rooms of {' and '.join(map(str, small))} teams)"
+    return [why]
+
+
+def _meets_matrix(bracket, T):
+    meets = [[0] * T for _ in range(T)]
+    for fight in bracket:
+        for room in fight:
+            teams = sorted(set(room))
+            for a in teams:
+                for b in teams:
+                    if a != b:
+                        meets[a - 1][b - 1] += 1
+    return meets
+
+
+def make_partial_report(bracket, fu_error, method="imported", provenance=None):
+    """Report without Fu for a bracket the metric cannot evaluate."""
+    bracket = [[[int(t) for t in room] for room in fight] for fight in bracket]
+    T, F = bracket_size(bracket)
+    return {
+        "format": FORMAT,
+        "T": T,
+        "F": F,
+        "rooms": max(len(fight) for fight in bracket),
+        "bracket": bracket,
+        "method": method,
+        "provenance": dict(provenance or {}),
+        "fu_error": fu_error,
+        "clusters": find_clusters(bracket, T),
+        "meets_matrix": _meets_matrix(bracket, T),
+    }
+
+
+def make_any_report(bracket, method="imported", provenance=None):
+    """Full report, or a partial one if the Fu metric cannot evaluate the bracket."""
+    try:
+        return make_report(bracket, method, provenance)
+    except NotEvaluable as exc:
+        return make_partial_report(bracket, str(exc), method, provenance)
+
+
 def make_report(bracket, method="imported", provenance=None, T=None, F=None, expected_fu=None):
     """Full report dict for a bracket; all metrics computed by FuMetric.
 
@@ -100,10 +160,13 @@ def make_report(bracket, method="imported", provenance=None, T=None, F=None, exp
     bracket = [[[int(t) for t in room] for room in fight] for fight in bracket]
     if T is None or F is None:
         T, F = bracket_size(bracket)
+    reasons = _not_evaluable_reasons(bracket, T)
+    if reasons:
+        raise NotEvaluable("; ".join(reasons))
     try:
         fu = FuMetric(_bracket_obj(bracket, T, F))
     except Exception as exc:
-        raise ReportError(f"cannot evaluate bracket for T = {T}, F = {F}: {exc!r}") from exc
+        raise NotEvaluable(f"Fu metric failed: {exc!r}") from exc
     fu_value = float(fu.fu)
     if expected_fu is not None and float(expected_fu) != fu_value:
         raise ReportError(f"T = {T}, F = {F}: stated Fu {expected_fu} != recomputed Fu {fu_value}")
@@ -147,7 +210,7 @@ def make_report(bracket, method="imported", provenance=None, T=None, F=None, exp
 # ---------------------------------------------------------------------------
 
 def _header(rep):
-    p, fu = rep["provenance"], rep["fu"]
+    p, fu = rep["provenance"], rep.get("fu", "n/a")
     if rep["method"] == "genetic" and "attempts" in p:
         return (f"Fu = {fu} (best of {p['attempts']} genetic attempts, seed {p.get('seed', 'unknown')}; "
                 f"best {len(p['best_fu'])} Fu: {p['best_fu']}; median Fu: {p['median_fu']})\n")
@@ -158,6 +221,18 @@ def _header(rep):
     return f"Fu = {fu} ({rep['method']}{src})\n"
 
 
+def _render_partial_body(rep, out):
+    """Table-like bracket and meets matrix of a partial report (no Fu)."""
+    out.write(f"Bracket for {rep['T']} teams and {rep['F']} fights ({rep['rooms']} rooms)\n")
+    for i, fight in enumerate(rep["bracket"]):
+        out.write(f"FIGHT {i + 1}:\n")
+        out.write("".join(f"\t {' '.join(map(str, room))} \t|" for room in fight) + "\n")
+    out.write("\nMeets matrix\n")
+    with np.printoptions(threshold=sys.maxsize, linewidth=sys.maxsize):
+        out.write(str(np.array(rep["meets_matrix"], dtype=int)) + "\n")
+    out.write(f"\nNo Fu: {rep['fu_error']}\n\n")
+
+
 def render_txt(rep):
     T, F, bracket = rep["T"], rep["F"], rep["bracket"]
     out = io.StringIO()
@@ -165,15 +240,18 @@ def render_txt(rep):
     out.write(_header(rep))
     out.write(f"bracket = {bracket}\n\n")
 
-    br = _bracket_obj(bracket, T, F)
-    br.find_fu()
-    # table-like bracket + full Fu report, without numpy's "..." summarizing
-    with contextlib.redirect_stdout(out), \
-            np.printoptions(threshold=sys.maxsize, linewidth=sys.maxsize):
-        br.print()
-        print()
-        br.show_fu_results()
-    out.write("\n")
+    if "fu" not in rep:
+        _render_partial_body(rep, out)
+    else:
+        br = _bracket_obj(bracket, T, F)
+        br.find_fu()
+        # table-like bracket + full Fu report, without numpy's "..." summarizing
+        with contextlib.redirect_stdout(out), \
+                np.printoptions(threshold=sys.maxsize, linewidth=sys.maxsize):
+            br.print()
+            print()
+            br.show_fu_results()
+        out.write("\n")
 
     clusters = rep["clusters"]
     cl_report = [", ".join(str(t) for t in x) + f" ({len(x)} teams)" for x in clusters]
@@ -231,13 +309,23 @@ def check_report(rep, path="report"):
     """Recompute a loaded report; raise ReportError if anything disagrees."""
     if rep.get("format") != FORMAT:
         raise ReportError(f"{path}: not a {FORMAT} file")
+    if "fu" not in rep:  # partial report: the bracket must still be not evaluable
+        try:
+            make_report(rep["bracket"], rep["method"], rep["provenance"])
+        except NotEvaluable as exc:
+            fresh = make_partial_report(rep["bracket"], str(exc), rep["method"], rep["provenance"])
+            bad = [k for k in set(fresh) | set(rep) if fresh.get(k) != rep.get(k)]
+            if bad:
+                raise ReportError(f"{path}: stored {', '.join(sorted(bad))} differ from the recomputed ones")
+            return rep
+        raise ReportError(f"{path}: has no Fu, but the bracket can be evaluated now; convert it again")
     if rep.get("fu_params", {}).get("id") != params.FU_PARAMS_ID:
         raise ReportError(f"{path}: computed with Fu parameters {rep.get('fu_params', {}).get('id')}, "
                           f"current are {params.FU_PARAMS_ID}")
     fresh = make_report(rep["bracket"], rep["method"], rep["provenance"], rep["T"], rep["F"])
-    bad = [k for k in fresh if fresh[k] != rep.get(k)]
+    bad = [k for k in set(fresh) | set(rep) if fresh.get(k) != rep.get(k)]
     if bad:
-        raise ReportError(f"{path}: stored {', '.join(bad)} differ from the recomputed ones")
+        raise ReportError(f"{path}: stored {', '.join(sorted(bad))} differ from the recomputed ones")
     return rep
 
 
@@ -275,7 +363,7 @@ _FU_RE = re.compile(r"^Fu = (\S+)", re.M)
 
 
 def parse_legacy_txt(text, source=None):
-    """Reports from an old multi-entry txt (output_genetic_*, *_yunosov_shifts,
+    """Reports from an old multi-entry txt (output_genetic_*, *_shifts,
     or a concatenation of new .txt reports). The stated Fu must match."""
     heads = list(_BLOCK_RE.finditer(text))
     reps = []
@@ -298,7 +386,11 @@ def parse_legacy_txt(text, source=None):
                         shifts=[list(x) for x in ast.literal_eval(s.group(3))])
         else:
             method, fu = "imported", _FU_RE.search(block).group(1)
-        reps.append(make_report(bracket, method, prov, T, F, expected_fu=float(fu)))
+        if fu == "n/a":  # partial report (rendered by render_txt)
+            reps.append(make_partial_report(bracket, re.search(r"^No Fu: (.*)$", block, re.M).group(1),
+                                            method, prov))
+        else:
+            reps.append(make_report(bracket, method, prov, T, F, expected_fu=float(fu)))
     return reps
 
 
@@ -330,7 +422,7 @@ def load_any(path):
         if isinstance(data, dict) and data.get("format") == FORMAT:
             return [check_report(data, path)]
         if isinstance(data, list):
-            return [make_report(data, "imported", {"source": str(path)})]
+            return [make_any_report(data, "imported", {"source": str(path)})]
         raise ReportError(f"{path}: unknown json content")
     text = path.read_text()
     if _MAIN_HEAD_RE.search(text):

@@ -1,5 +1,5 @@
 T = 17, F = 3
-Fu = 10.776 (imported from brackets_history/iypt_brackets_all_years/iypt2000.json)
+Fu = 10.776 (imported from b381fb1:brackets_history/iypt_brackets_all_years/iypt2000.json)
 bracket = [[[1, 6, 11, 16], [2, 7, 12, 17], [3, 8, 13], [4, 9, 14], [5, 10, 15]], [[17, 9, 13, 5], [10, 14, 1], [6, 15, 2], [7, 11, 3], [16, 8, 12, 4]], [[15, 4, 7], [11, 5, 8], [12, 1, 9], [13, 16, 2, 10], [14, 17, 3, 6]]]
 
 Bracket for 17 teams and 3 fights

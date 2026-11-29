@@ -19,6 +19,7 @@ branch-and-bound search finds the best combo without building the full
 """
 import argparse
 import sys
+from datetime import datetime
 from itertools import permutations
 from pathlib import Path
 
@@ -181,20 +182,23 @@ def main(argv=None):
 Writes one report pair <out-dir>/<T>t_<F>f.{json,txt} per T (see src/report.py).
 T not divisible by 3 is skipped. Memory grows like P**2, P = (T/3 - 1)! / (T/3 - F)!.
 
+Default --out-dir: reports/gen_shifts_3n_<dd.mm.yy>.
+
 Examples:
     python tools/shifts.py --teams 15 42 --fights 5
-    python tools/shifts.py --teams 54 57 --fights 5 --out-dir reports/shifts_big
+    python tools/shifts.py --teams 54 57 --fights 5 --out-dir reports/final_gen_shifts_3n_unrestricted_28.11.26
 """, formatter_class=argparse.RawDescriptionHelpFormatter)
     par.add_argument('--teams', type=int, nargs='+', required=True, metavar='T',
                      help='T or T_MIN T_MAX, inclusive; only multiples of 3 are used')
     par.add_argument('--fights', type=int, nargs='+', default=[5], metavar='F',
                      help='F or F_MIN F_MAX, inclusive (default: 5)')
-    par.add_argument('--out-dir', type=Path, default=ROOT / 'reports' / 'shifts',
-                     help='where to write the reports (default: reports/shifts)')
+    par.add_argument('--out-dir', type=Path, default=None,
+                     help='where to write the reports (default: reports/gen_shifts_3n_<dd.mm.yy>)')
     par.add_argument('--overwrite', action='store_true', help='recompute reports already in --out-dir')
     args = par.parse_args(argv)
     if len(args.teams) > 2 or len(args.fights) > 2:
         raise SystemExit("--teams / --fights: give one value or MIN MAX")
+    args.out_dir = args.out_dir or ROOT / 'reports' / f"gen_shifts_3n_{datetime.now():%d.%m.%y}"
 
     paths = []
     for F in range(args.fights[0], args.fights[-1] + 1):

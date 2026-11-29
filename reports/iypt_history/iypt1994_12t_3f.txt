@@ -1,5 +1,5 @@
 T = 12, F = 3
-Fu = 4.4 (imported from brackets_history/iypt_brackets_all_years/iypt1994.json)
+Fu = 4.4 (imported from b381fb1:brackets_history/iypt_brackets_all_years/iypt1994.json)
 bracket = [[[1, 5, 9], [2, 6, 10], [3, 7, 11], [4, 8, 12]], [[9, 4, 7], [10, 1, 8], [11, 2, 5], [12, 3, 6]], [[7, 12, 2], [8, 9, 3], [5, 10, 4], [6, 11, 1]]]
 
 Bracket for 12 teams and 3 fights

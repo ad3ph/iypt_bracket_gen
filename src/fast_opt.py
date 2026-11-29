@@ -2,7 +2,7 @@
 
 One attempt:
   1. start from a random bracket (teams shuffled in every fight, the first
-     T % 3 rooms hold 4 teams - same as legacy/generator.py);
+     T % 3 rooms hold 4 teams - same as the original pure-Python generator);
   2. pick a swap of two random teams inside one random fight;
   3. keep the swap if Fu decreases, otherwise drop it;
      after every improvement optionally do `n_kicks` random swaps

@@ -4,12 +4,13 @@
 Each side is a report directory (<T>t_<F>f.json, see src/report.py), an old
 multi-entry .txt output, or a directory of old .txt outputs. Per (T, F) it
 compares the best Fu and the bracket up to renaming of team labels (and, by
-default, one shared permutation of rooms in every fight; see
-docs/bracket_matching_plan.md).
+default, one shared permutation of rooms in every fight: candidate room
+permutations are pruned by Weisfeiler-Lehman colour refinement of teams and
+rooms, each candidate is then checked exactly).
 
 Examples:
-    python tools/compare.py reports/genetic_local reports/genetic_serge
-    python tools/compare.py compare_outputs/local compare_outputs/serge --no-rename-rooms
+    python tools/compare.py reports/demo_gen_opt_all_500_01.07.26 reports/final_merged_29.11.26
+    python tools/compare.py 'reports/final_gen_opt_!3n_200k_28.11.26' reports/final_merged_29.11.26 --no-rename-rooms
 
 Old .txt blocks start with a line like ``T = 7, F = 3``; the following lines
 contain a ``best 5 Fu: [...]`` list and a ``bracket = [...]`` literal.
@@ -146,7 +147,8 @@ def load_side(path: Path) -> dict[tuple[int, int], Block]:
     for report in reports:
         data = json.loads(report.read_text(encoding="utf-8"))
         if isinstance(data, dict) and data.get("format", "").startswith("iypt-bracket-report/"):
-            blocks[(data["T"], data["F"])] = Block(Decimal(repr(data["fu"])), data["bracket"])
+            fu = Decimal(repr(data["fu"])) if "fu" in data else None
+            blocks[(data["T"], data["F"])] = Block(fu, data["bracket"])
     if blocks:
         return blocks
     for text_file in sorted(path.glob("*.txt")):

@@ -1,13 +1,12 @@
 #!/usr/bin/env python3
 """Merge report directories: keep the best (lowest Fu) bracket for every (T, F).
 
-On equal Fu the directory given first wins. The chosen report is copied
+On equal Fu the directory given first wins. Reports without Fu are skipped. The chosen report is copied
 unchanged (same header, provenance) plus provenance.merged_from = its
 directory. A table of all candidates is printed.
 
 Examples:
-    python tools/merge.py reports/genetic_serge reports/genetic_local --out-dir reports/final
-    python tools/merge.py reports/final reports/shifts_yunosov --out-dir reports/best
+    python tools/merge.py 'reports/final_gen_opt_!3n_200k_28.11.26' reports/final_gen_shifts_3n_unrestricted_28.11.26 --out-dir reports/final_merged_29.11.26
 """
 import argparse
 import sys
@@ -31,6 +30,9 @@ def main(argv=None):
         if not d.is_dir():
             raise SystemExit(f"not a directory: {d}")
         for rep in load_dir(d):
+            if "fu" not in rep:
+                print(f"{d.name}: T = {rep['T']}, F = {rep['F']} has no Fu, skipped", file=sys.stderr)
+                continue
             candidates.setdefault((rep["F"], rep["T"]), []).append((d, rep))
 
     names = [d.name for d in args.dirs]
