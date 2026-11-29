@@ -1,7 +1,7 @@
 # iypt_bracket_gen
 Bracket generator for IYPT. Intellectual Genetic Optimization Algorithm
 
-## Quick start
+## Examples for using tools
 ```bash
 python3 -m venv .venv && .venv/bin/pip install -r requirements.txt   # Python 3.14
 .venv/bin/python tools/generate.py --teams 20 --fights 5 --attempts 1000   # -> reports/gen_opt_!3n_1k_<dd.mm.yy>/
