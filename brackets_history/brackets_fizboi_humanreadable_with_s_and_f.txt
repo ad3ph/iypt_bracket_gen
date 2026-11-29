@@ -1,0 +1,334 @@
+Parsing by this line
+---
+Year: 1988, Participants: 4, groups: 1, Fights: 1
+{'Bulgaria': 1, 'Czechoslovakia': 2, 'USSR-Riga': 3, 'USSR-Mosc-542': 4}
+[[1, 2, 3, 4]]
+---
+Year: 1989, Participants: 8, groups: 2, Fights: 1
+{'West Germany': 1, 'Poland': 3, 'Czechoslovakia': 5, 'USSR-Odessa': 7, 'Hungary': 2, 'Bulgaria': 4, 'Netherlands': 6, 'USSR-Moscow': 8}
+[[1, 3, 5, 7], [2, 4, 6, 8]]
+---
+Year: 1990, Participants: 6, groups: 2, Fights: 5
+{'Poland': 1, 'USSR-Riga': 3, 'Czechoslovakia': 5, 'USSR-Moscow': 2, 'Hungary': 4, 'Netherlands': 6}
+[[1, 3, 5], [2, 4, 6]]
+[[3, 2, 5], [4, 6, 1]]
+[[3, 4, 1], [2, 6, 5]]
+[[3, 2, 4], [6, 5, 1]]
+[[3, 6, 2], []]
+---
+Year: 1991, Participants: 7, groups: 3, Fights: 4
+{'USSR-United': 1, 'Netherlands': 4, 'USSR-Moscow': 7, 'Poland': 2, 'United Kingdom': 5, 'Czechoslovakia': 3, 'Hungary': 6}
+[[1, 4, 7], [2, 5], [3, 6]]
+[[3, 5, 1], [4, 2], [7, 6]]
+[[5, 6, 2], [1, 4], [7, 3]]
+[[6, 2, 1], [], []]
+---
+Year: 1992, Participants: 12, groups: 4, Fights: 5
+{'Belarus': 1, 'Hungary': 5, 'Ukraine': 9, 'Russia-Moscow': 2, 'Russia-Novgrd': 6, 'Kazakhstan': 10, 'Moldova': 3, 'Georgia': 7, 'Netherlands': 11, 'Czechoslovakia': 4, 'Poland': 8, 'Russia-Buryatia': 12}
+[[1, 5, 9], [2, 6, 10], [3, 7, 11], [4, 8, 12]]
+[[10, 11, 12], [2, 3, 1], [5, 6, 4], [7, 9, 8]]
+[[6, 12, 9], [8, 10, 3], [11, 1, 4], [7, 2, 5]]
+[[12, 5, 3], [9, 11, 2], [10, 4, 7], [1, 8, 6]]
+[[1, 11, 4, 2], [], [], []]
+---
+Year: 1993, Participants: 18, groups: 6, Fights: 6
+{'Netherlands': 1, 'Poland-Warsaw': 7, 'Ukraine-Luhnsk': 13, 'Georgia': 2, 'Ukraine-Natl': 8, 'Poland-Katowice': 14, 'Uzbekistan': 3, 'Belarus': 9, 'Russia-Protvino': 15, 'Russia-Buryatia': 4, 'Czech Republic': 10, 'Russia-Ekb': 16, 'Slovakia': 5, 'Hungary': 11, 'Ukraine-Richel': 17, 'Russia-Fryazino': 6, 'Russia-Novgrd': 12, 'Russia-Moscow': 18}
+[[1, 7, 13], [2, 8, 14], [3, 9, 15], [4, 10, 16], [5, 11, 17], [6, 12, 18]]
+[[11, 16, 6], [12, 17, 1], [7, 18, 2], [8, 13, 3], [9, 14, 4], [10, 15, 5]]
+[[18, 5, 9], [13, 6, 10], [14, 1, 11], [15, 2, 12], [16, 3, 7], [17, 4, 8]]
+[[5, 7, 14], [6, 8, 15], [1, 9, 16], [2, 10, 17], [3, 11, 18], [4, 12, 13]]
+[[8, 1, 7], [2, 12, 18], [10, 11, 17], [], [], []]
+[[2, 11, 8], [], [], [], [], []]
+Bracket[4] teams mismatch. missing={'Poland-Katowice', 'Russia-Buryatia', 'Uzbekistan', 'Russia-Ekb', 'Belarus', 'Slovakia', 'Russia-Fryazino', 'Ukraine-Luhnsk', 'Russia-Protvino'}, extra=set()
+---
+Year: 1994, Participants: 12, groups: 4, Fights: 5
+{'Belarus': 1, 'Czech Republic': 5, 'Uzbekistan': 9, 'Russia-Natl': 2, 'Netherlands': 6, 'Slovakia': 10, 'Sweden': 3, 'Ukraine': 7, 'Hungary': 11, 'Poland': 4, 'Georgia': 8, 'Russia-Moscow': 12}
+[[1, 5, 9], [2, 6, 10], [3, 7, 11], [4, 8, 12]]
+[[9, 4, 7], [10, 1, 8], [11, 2, 5], [12, 3, 6]]
+[[7, 12, 2], [8, 9, 3], [5, 10, 4], [6, 11, 1]]
+[[12, 7, 10], [2, 1, 8], [5, 11, 4, 6], []]
+[[12, 5, 8], [], [], []]
+Bracket[3] teams mismatch. missing={'Uzbekistan', 'Sweden'}, extra=set()
+---
+Year: 1995, Participants: 15, groups: 5, Fights: 5
+{'Russia-Novgrd': 1, 'Netherlands': 6, 'Poland-Legnica': 11, 'Hungary': 2, 'Russia-Moscow': 7, 'Slovakia': 12, 'Ukraine': 3, 'Georgia': 8, 'Czech Republic': 13, 'Finland': 4, 'Belarus': 9, 'Germany-N': 14, 'Germany-Stuttg': 5, 'Poland-Warsaw': 10, 'Uzbekistan': 15}
+[[1, 6, 11], [2, 7, 12], [3, 8, 13], [4, 9, 14], [5, 10, 15]]
+[[9, 13, 5], [10, 14, 1], [6, 15, 2], [7, 11, 3], [8, 12, 4]]
+[[15, 4, 7], [11, 5, 8], [12, 1, 9], [13, 2, 10], [14, 3, 6]]
+[[2, 12, 6], [13, 9, 10], [14, 8, 11], [], []]
+[[2, 13, 14], [], [], [], []]
+Bracket[3] teams mismatch. missing={'Uzbekistan', 'Ukraine', 'Russia-Moscow', 'Finland', 'Germany-Stuttg', 'Russia-Novgrd'}, extra=set()
+---
+Year: 1996, Participants: 13, groups: 4, Fights: 5
+{'Georgia-1': 1, 'Uzbekistan': 5, 'Belarus': 9, 'Armenia': 13, 'Ukraine-Odessa': 2, 'Ukraine-Kyiv': 6, 'Georgia-2': 10, 'Czech Republic': 3, 'Russia-Moscow': 7, 'Russia-Novgrd': 11, 'Germany': 4, 'Hungary': 8, 'Poland': 12}
+[[1, 5, 9, 13], [2, 6, 10], [3, 7, 11], [4, 8, 12]]
+[[5, 10, 4], [6, 11, 1], [7, 12, 13], [8, 9, 3, 2]]
+[[1, 2, 12], [3, 4, 13], [5, 8, 6, 7], [9, 10, 11]]
+[[3, 7, 6], [1, 8, 4], [10, 12, 11], []]
+[[3, 10, 4], [], [], []]
+Bracket[3] teams mismatch. missing={'Ukraine-Odessa', 'Uzbekistan', 'Armenia', 'Belarus'}, extra=set()
+---
+Year: 1997, Participants: 15, groups: 5, Fights: 5
+{'Hungary': 1, 'Ukraine-Odessa': 6, 'Slovakia': 11, 'Sweden': 2, 'Ukraine-Lvov': 7, 'Georgia': 12, 'Germany': 3, 'Uzbekistan': 8, 'Russia-Moscow': 13, 'Russia-Ural': 4, 'Poland': 9, 'Czech-Prague': 14, 'Belarus': 5, 'Czech-Opava': 10, 'Russia-Ekb': 15}
+[[1, 6, 11], [2, 7, 12], [3, 8, 13], [4, 9, 14], [5, 10, 15]]
+[[10, 14, 1], [6, 15, 2], [7, 11, 3], [8, 12, 4], [9, 13, 5]]
+[[11, 5, 8], [12, 1, 9], [13, 2, 10], [14, 3, 6], [15, 4, 7]]
+[[6, 9, 1], [12, 14, 15], [5, 7, 13], [], []]
+[[14, 5, 1], [], [], [], []]
+Bracket[3] teams mismatch. missing={'Uzbekistan', 'Russia-Ural', 'Slovakia', 'Sweden', 'Germany', 'Czech-Opava'}, extra=set()
+---
+Year: 1998, Participants: 18, groups: 6, Fights: 5
+{'Germany-2': 1, 'Australia': 7, 'Netherlands': 13, 'Slovakia': 2, 'Uzbekistan': 8, 'Russia-1': 14, 'Ukraine': 3, 'Poland': 9, 'Belarus': 15, 'Czech Republic': 4, 'Finland': 10, 'Hungary': 16, 'Sweden': 5, 'Mexico': 11, 'Austria': 17, 'Russia-2': 6, 'Georgia': 12, 'Germany-1': 18}
+[[1, 7, 13], [2, 8, 14], [3, 9, 15], [4, 10, 16], [5, 11, 17], [6, 12, 18]]
+[[11, 16, 6], [12, 17, 1], [7, 18, 2], [8, 13, 3], [9, 14, 4], [10, 15, 5]]
+[[18, 5, 9], [13, 6, 10], [14, 1, 11], [15, 2, 12], [16, 3, 7], [17, 4, 8]]
+[[18, 12, 15], [4, 8, 16], [1, 9, 17], [], [], []]
+[[18, 9, 4], [], [], [], [], []]
+Bracket[3] teams mismatch. missing={'Netherlands', 'Ukraine', 'Finland', 'Russia-2', 'Russia-1', 'Australia', 'Slovakia', 'Sweden', 'Mexico'}, extra=set()
+---
+Year: 1999, Participants: 19, groups: 6, Fights: 5
+{'Mexico': 1, 'Poland': 7, 'United States': 13, 'Georgia': 19, 'Ukraine': 2, 'Russia-1': 8, 'Netherlands': 14, 'Germany': 3, 'Slovakia': 9, 'Finland': 15, 'Belarus': 4, 'Hungary': 10, 'Austria-2': 16, 'Czech Republic': 5, 'Austria-1': 11, 'Uzbekistan': 17, 'Australia': 6, 'Russia-2': 12, 'Sweden': 18}
+[[1, 7, 13, 19], [2, 8, 14], [3, 9, 15], [4, 10, 16], [5, 11, 17], [6, 12, 18]]
+[[11, 16, 6], [12, 17, 1], [7, 18, 2], [8, 13, 3], [19, 9, 14, 4], [10, 15, 5]]
+[[18, 5, 9], [13, 6, 10], [14, 1, 11], [15, 19, 2, 12], [16, 3, 7], [17, 4, 8]]
+[[9, 3, 7], [11, 4, 5], [10, 19, 2], [], [], []]
+[[11, 19, 3], [], [], [], [], []]
+Bracket[3] teams mismatch. missing={'Netherlands', 'United States', 'Austria-2', 'Uzbekistan', 'Finland', 'Russia-2', 'Russia-1', 'Australia', 'Sweden', 'Mexico'}, extra=set()
+---
+Year: 2000, Participants: 17, groups: 5, Fights: 5
+{'Belarus': 1, 'Bulgaria': 6, 'Poland-1': 11, 'Netherlands': 16, 'Georgia': 2, 'Mexico': 7, 'Russia': 12, 'Australia': 17, 'Finland': 3, 'Germany': 8, 'Czech Republic': 13, 'Hungary': 4, 'Austria': 9, 'Slovakia': 14, 'Poland-2': 5, 'Ukraine': 10, 'Sweden': 15}
+[[1, 6, 11, 16], [2, 7, 12, 17], [3, 8, 13], [4, 9, 14], [5, 10, 15]]
+[[17, 9, 13, 5], [10, 14, 1], [6, 15, 2], [7, 11, 3], [16, 8, 12, 4]]
+[[15, 4, 7], [11, 5, 8], [12, 1, 9], [13, 16, 2, 10], [14, 17, 3, 6]]
+[[5, 2, 1], [12, 11, 13], [14, 8, 9], [], []]
+[[5, 12, 8], [], [], [], []]
+Bracket[3] teams mismatch. missing={'Netherlands', 'Ukraine', 'Finland', 'Bulgaria', 'Australia', 'Hungary', 'Sweden', 'Mexico'}, extra=set()
+---
+Year: 2001, Participants: 18, groups: 6, Fights: 6
+{'Poland-National': 1, 'Georgia': 7, 'Germany': 13, 'Russia-1': 2, 'Russia-2': 8, 'Austria': 14, 'Hungary': 3, 'Finland': 9, 'Czech Republic': 15, 'Poland-Katowice': 4, 'Netherlands': 10, 'Bulgaria': 16, 'Belarus': 5, 'Slovakia': 11, 'Sweden': 17, 'United States': 6, 'Ukraine': 12, 'Australia': 18}
+[[1, 7, 13], [2, 8, 14], [3, 9, 15], [4, 10, 16], [5, 11, 17], [6, 12, 18]]
+[[9, 11, 18], [13, 5, 6], [3, 4, 7], [16, 14, 15], [8, 10, 17], [12, 2, 1]]
+[[2, 6, 16], [8, 3, 13], [11, 7, 12], [5, 15, 10], [18, 1, 4], [9, 14, 17]]
+[[14, 3, 1], [12, 16, 5], [15, 6, 11], [18, 17, 7], [8, 4, 9], [2, 13, 10]]
+[[7, 9, 5], [17, 13, 4], [10, 14, 12], [2, 15, 18], [8, 1, 6], [3, 11, 16]]
+[[13, 11, 18], [], [], [], [], []]
+---
+Year: 2002, Participants: 20, groups: 6, Fights: 6
+{'Belarus': 1, 'Croatia': 7, 'Finland': 13, 'Switzerland': 19, 'Poland-1': 2, 'Ukraine-2': 8, 'Czech Republic': 14, 'Australia': 20, 'Georgia': 3, 'Ukraine-1': 9, 'Russia': 15, 'Slovakia': 4, 'South Korea': 10, 'Netherlands': 16, 'Hungary': 5, 'Poland-Katowice': 11, 'Germany': 17, 'Mexico': 6, 'Bulgaria': 12, 'Austria': 18}
+[[1, 7, 13, 19], [2, 8, 14, 20], [3, 9, 15], [4, 10, 16], [5, 11, 17], [6, 12, 18]]
+[[15, 11, 19, 20], [18, 7, 16, 5], [6, 8, 3], [13, 14, 4], [17, 2, 1], [9, 12, 10]]
+[[3, 10, 2, 13], [4, 8, 12, 17], [19, 5, 6], [15, 7, 14], [16, 11, 1], [18, 20, 9]]
+[[1, 6, 14, 9], [11, 3, 4, 18], [15, 10, 8], [12, 2, 5], [13, 16, 19], [17, 20, 7]]
+[[6, 15, 16, 12], [17, 9, 10, 5], [19, 14, 3], [13, 18, 11], [7, 2, 4], [20, 1, 8]]
+[[2, 1, 17], [], [], [], [], []]
+---
+Year: 2003, Participants: 23, groups: 7, Fights: 6
+{'Sweden-1': 1, 'South Korea': 8, 'Hungary': 15, 'Belarus': 22, 'Austria': 2, 'Germany': 9, 'Mexico': 16, 'Czech Republic': 23, 'Poland': 3, 'Sweden-2': 10, 'Finland': 17, 'Georgia': 4, 'United Kingdom': 11, 'Indonesia': 18, 'New Zealand': 5, 'Switzerland': 12, 'Croatia': 19, 'Australia': 6, 'Bulgaria': 13, 'Slovakia': 20, 'Netherlands': 7, 'Russia': 14, 'Ukraine': 21}
+[[1, 8, 15, 22], [2, 9, 16, 23], [3, 10, 17], [4, 11, 18], [5, 12, 19], [6, 13, 20], [7, 14, 21]]
+[[10, 16, 22, 4], [11, 17, 23, 5], [12, 18, 6], [13, 19, 7], [14, 20, 1], [8, 21, 2], [9, 15, 3]]
+[[14, 18, 3, 22], [8, 19, 4, 23], [9, 20, 5], [10, 21, 6], [11, 15, 7], [12, 16, 1], [13, 17, 2]]
+[[1, 23, 18, 13], [2, 14, 19], [5, 10, 15], [7, 22, 17, 12], [6, 11, 16], [4, 9, 21], [3, 8, 20]]
+[[22, 19, 6, 9], [8, 18, 5], [11, 21, 1], [23, 20, 7, 10], [14, 17, 4], [12, 15, 2], [13, 16, 3]]
+[[9, 3, 8], [], [], [], [], [], []]
+---
+Year: 2004, Participants: 26, groups: 8, Fights: 6
+{'Hungary': 1, 'Belarus': 9, 'Netherlands': 17, 'Czech Republic': 25, 'Slovakia': 2, 'South Korea': 10, 'Australia-2': 18, 'Russia-1': 26, 'Australia-1': 3, 'Switzerland': 11, 'Bulgaria': 19, 'Ukraine': 4, 'United States': 12, 'Cyprus': 20, 'Sweden': 5, 'Mexico': 13, 'Indonesia': 21, 'Finland': 6, 'Russia-2': 14, 'Austria': 22, 'Poland': 7, 'Croatia': 15, 'Germany': 23, 'Brazil': 8, 'Kenya': 16, 'New Zealand': 24}
+[[1, 9, 17, 25], [2, 10, 18, 26], [3, 11, 19], [4, 12, 20], [5, 13, 21], [6, 14, 22], [7, 15, 23], [8, 16, 24]]
+[[3, 5, 12, 24], [16, 19, 6, 21], [17, 22, 8], [14, 1, 4], [25, 15, 26], [13, 23, 10], [9, 18, 7], [2, 11, 20]]
+[[20, 14, 8, 9], [22, 23, 25, 12], [21, 10, 3], [16, 1, 5], [11, 13, 26], [24, 7, 19], [18, 6, 15], [17, 2, 4]]
+[[7, 21, 26, 1], [24, 20, 22, 10], [14, 25, 19], [15, 9, 4], [8, 13, 3], [5, 17, 18], [16, 23, 2], [12, 11, 6]]
+[[7, 8, 10, 11], [15, 3, 14, 17], [25, 2, 13], [22, 4, 21], [23, 24, 6], [20, 26, 16], [18, 12, 1], [19, 9, 5]]
+[[23, 7, 2], [], [], [], [], [], [], []]
+---
+Year: 2005, Participants: 25, groups: 8, Fights: 6
+{'United\xa0Kingdom': 1, 'Czech\xa0Republic': 9, 'New\xa0Zealand': 17, 'Netherlands': 25, 'Australia': 2, 'Croatia': 10, 'Hungary': 18, 'Georgia': 3, 'Austria': 11, 'Ukraine': 19, 'South Korea': 4, 'Russia-1': 12, 'United\xa0States': 20, 'Bulgaria': 5, 'Kenya': 13, 'Slovakia': 21, 'Germany': 6, 'Poland': 14, 'Sweden': 22, 'Switzerland-1': 7, 'Belarus': 15, 'Indonesia': 23, 'Brazil': 8, 'Russia-2': 16, 'Switzerland-2': 24}
+[[1, 9, 17, 25], [2, 10, 18], [3, 11, 19], [4, 12, 20], [5, 13, 21], [6, 14, 22], [7, 15, 23], [8, 16, 24]]
+[[5, 24, 14, 23], [3, 6, 1], [9, 8, 12], [19, 22, 21], [25, 15, 11], [10, 4, 13], [20, 2, 17], [16, 18, 7]]
+[[7, 22, 25, 12], [14, 21, 11], [15, 1, 8], [9, 16, 23], [10, 20, 3], [4, 18, 5], [2, 19, 13], [24, 17, 6]]
+[[9, 13, 3, 22], [12, 17, 16], [18, 8, 19], [23, 25, 4], [11, 6, 5], [1, 10, 24], [20, 14, 15], [21, 7, 2]]
+[[8, 11, 20, 7], [15, 19, 16], [13, 23, 6], [22, 2, 1], [14, 4, 9], [25, 21, 18], [17, 5, 10], [24, 3, 12]]
+[[6, 15, 20], [], [], [], [], [], [], []]
+---
+Year: 2006, Participants: 25, groups: 8, Fights: 6
+{'United States': 1, 'Slovakia-1': 9, 'Hungary': 17, 'Sweden': 25, 'Austria': 2, 'Indonesia': 10, 'Ukraine': 18, 'Poland': 3, 'Belarus': 11, 'Czech\xa0Republic': 19, 'Australia': 4, 'Mexico': 12, 'Bulgaria': 20, 'Germany': 5, 'New\xa0Zealand': 13, 'Switzerland': 21, 'South Korea': 6, 'Slovakia-2': 14, 'Poland-Katowice': 22, 'United\xa0Kingdom': 7, 'Croatia': 15, 'Brazil': 23, 'Kenya': 8, 'Russia': 16, 'Netherlands': 24}
+[[1, 9, 17, 25], [2, 10, 18], [3, 11, 19], [4, 12, 20], [5, 13, 21], [6, 14, 22], [7, 15, 23], [8, 16, 24]]
+[[3, 8, 21, 6], [14, 20, 5], [19, 4, 13], [15, 22, 12], [24, 2, 25], [16, 7, 9], [18, 23, 1], [17, 10, 11]]
+[[22, 19, 2, 7], [23, 4, 8], [9, 3, 13], [21, 24, 17], [14, 1, 12], [10, 5, 15], [11, 18, 6], [20, 16, 25]]
+[[12, 23, 10, 16], [6, 24, 1], [13, 18, 14], [9, 11, 22], [7, 21, 4], [5, 25, 3], [2, 20, 15], [19, 17, 8]]
+[[24, 15, 4, 18], [13, 7, 11], [17, 3, 20], [23, 6, 2], [22, 1, 5], [12, 8, 9], [16, 19, 14], [25, 21, 10]]
+[[5, 6, 15], [], [], [], [], [], [], []]
+---
+Year: 2007, Participants: 22, groups: 7, Fights: 6
+{'Ukraine': 1, 'Sweden': 8, 'Croatia': 15, 'Brazil': 22, 'South Korea-2': 2, 'Slovakia': 9, 'Austria': 16, 'Germany': 3, 'Hungary': 10, 'Australia': 17, 'Netherlands': 4, 'Kenya': 11, 'New Zealand': 18, 'Switzerland': 5, 'Czech Republic': 12, 'United States': 19, 'Poland': 6, 'United Kingdom': 13, 'Bulgaria': 20, 'South Korea-1': 7, 'Cyprus': 14, 'Nigeria': 21}
+[[1, 8, 15, 22], [2, 9, 16], [3, 10, 17], [4, 11, 18], [5, 12, 19], [6, 13, 20], [7, 14, 21]]
+[[3, 11, 19, 6], [13, 18, 9], [17, 16, 12], [15, 20, 14], [21, 10, 22], [5, 7, 8], [4, 2, 1]]
+[[20, 17, 2, 7], [14, 16, 22], [8, 3, 12], [19, 21, 15], [13, 1, 11], [18, 5, 10], [9, 4, 6]]
+[[11, 17, 5, 15], [6, 21, 1], [12, 4, 13], [10, 8, 20], [7, 19, 16], [9, 22, 3], [2, 18, 14]]
+[[16, 5, 21, 4], [12, 7, 10], [15, 3, 18], [22, 6, 2], [20, 1, 9], [11, 14, 8], [19, 13, 17]]
+[[17, 2, 18], [], [], [], [], [], []]
+---
+Year: 2008, Participants: 21, groups: 7, Fights: 6
+{'Poland': 1, 'China': 8, 'Iran': 15, 'Austria': 2, 'New Zealand': 9, 'Georgia': 16, 'Finland': 3, 'Hungary': 10, 'Australia': 17, 'South Korea': 4, 'Sweden': 11, 'Netherlands': 18, 'Ukraine': 5, 'Bulgaria': 12, 'Indonesia': 19, 'Czech Republic': 6, 'Switzerland': 13, 'Croatia': 20, 'Slovakia': 7, 'Belarus': 14, 'Germany': 21}
+[[1, 8, 15], [2, 9, 16], [3, 10, 17], [4, 11, 18], [5, 12, 19], [6, 13, 20], [7, 14, 21]]
+[[20, 10, 18], [11, 16, 12], [4, 7, 19], [2, 15, 21], [5, 17, 14], [13, 9, 1], [6, 3, 8]]
+[[18, 12, 3], [21, 5, 13], [15, 6, 9], [16, 17, 4], [10, 2, 14], [11, 1, 7], [19, 20, 8]]
+[[6, 1, 17], [13, 3, 2], [8, 7, 9], [10, 12, 4], [21, 11, 20], [14, 18, 19], [5, 15, 16]]
+[[15, 20, 12], [18, 7, 2], [14, 8, 4], [19, 6, 16], [21, 1, 3], [13, 11, 17], [10, 9, 5]]
+[[21, 9, 20], [], [], [], [], [], []]
+---
+Year: 2009, Participants: 27, groups: 9, Fights: 6
+{'Croatia': 1, 'Iran': 10, 'South Korea': 19, 'Slovakia': 2, 'Ukraine': 11, 'Sweden': 20, 'Czech\xa0Republic': 3, 'Austria': 12, 'Bulgaria': 21, 'United\xa0Kingdom': 4, 'Indonesia': 13, 'Nigeria': 22, 'Poland': 5, 'Germany': 14, 'Kenya': 23, 'New\xa0Zealand': 6, 'China': 15, 'Singapore': 24, 'Finland': 7, 'Hungary': 16, 'Australia': 25, 'France': 8, 'Georgia': 17, 'Thailand': 26, 'Switzerland': 9, 'Russia': 18, 'Belarus': 27}
+[[1, 10, 19], [2, 11, 20], [3, 12, 21], [4, 13, 22], [5, 14, 23], [6, 15, 24], [7, 16, 25], [8, 17, 26], [9, 18, 27]]
+[[26, 1, 18], [27, 2, 10], [19, 3, 11], [20, 4, 12], [21, 5, 13], [22, 6, 14], [23, 7, 15], [24, 8, 16], [25, 9, 17]]
+[[17, 24, 1], [18, 25, 2], [10, 26, 3], [11, 27, 4], [12, 19, 5], [13, 20, 6], [14, 21, 7], [15, 22, 8], [16, 23, 9]]
+[[22, 1, 16], [23, 2, 17], [24, 3, 18], [25, 4, 10], [26, 5, 11], [27, 6, 12], [19, 7, 13], [20, 8, 14], [21, 9, 15]]
+[[15, 20, 1], [16, 21, 2], [17, 22, 3], [18, 23, 4], [10, 24, 5], [11, 25, 6], [12, 26, 7], [13, 27, 8], [14, 19, 9]]
+[[19, 12, 6], [], [], [], [], [], [], [], []]
+---
+Year: 2010, Participants: 23, groups: 7, Fights: 6
+{'Austria': 1, 'Slovakia': 8, 'Belarus': 15, 'Georgia': 22, 'Australia': 2, 'Bulgaria': 9, 'Poland': 16, 'Germany': 3, 'Iran': 10, 'Kenya': 17, 'France': 4, 'Chinese Taipei': 11, 'Sweden': 18, 'Croatia': 5, 'United Kingdom': 12, 'Russia': 19, 'Nigeria': 23, 'Switzerland': 6, 'South Korea': 13, 'New Zealand': 20, 'China': 7, 'Czech Republic': 14, 'Singapore': 21}
+[[1, 8, 15, 22], [2, 9, 16], [3, 10, 17], [4, 11, 18], [5, 12, 19, 23], [6, 13, 20], [7, 14, 21]]
+[[13, 2, 19, 15], [21, 5, 11], [23, 3, 4], [16, 22, 10], [14, 6, 12, 9], [17, 1, 20], [18, 7, 8]]
+[[14, 18, 13, 22], [12, 21, 2], [19, 9, 3], [4, 8, 5], [11, 15, 17, 23], [10, 6, 1], [20, 16, 7]]
+[[16, 23, 18, 21], [17, 19, 14], [15, 3, 12], [5, 22, 6], [8, 11, 2, 20], [9, 1, 4], [13, 7, 10]]
+[[20, 9, 5, 10], [14, 23, 2], [8, 21, 13], [12, 17, 22], [11, 16, 3, 6], [19, 18, 1], [4, 15, 7]]
+[[21, 1, 13, 20], [], [], [], [], [], []]
+---
+Year: 2011, Participants: 21, groups: 7, Fights: 6
+{'Singapore': 1, 'Bulgaria': 8, 'Georgia': 15, 'Ukraine': 2, 'Chinese\xa0Taipei': 9, 'Sweden': 16, 'Slovakia': 3, 'Poland': 10, 'Croatia': 17, 'Brazil': 4, 'Russia': 11, 'Belarus': 18, 'Switzerland': 5, 'Austria': 12, 'Kenya': 19, 'South Korea': 6, 'Thailand': 13, 'China': 20, 'Germany': 7, 'Czech\xa0Republic': 14, 'Iran': 21}
+[[1, 8, 15], [2, 9, 16], [3, 10, 17], [4, 11, 18], [5, 12, 19], [6, 13, 20], [7, 14, 21]]
+[[8, 3, 16], [11, 19, 6], [14, 15, 2], [10, 18, 5], [13, 21, 1], [17, 9, 4], [20, 12, 7]]
+[[16, 6, 14], [18, 1, 9], [20, 3, 11], [15, 5, 13], [17, 7, 8], [19, 2, 10], [21, 4, 12]]
+[[14, 5, 20], [11, 17, 2], [8, 21, 6], [12, 18, 3], [9, 15, 7], [13, 19, 4], [10, 16, 1]]
+[[4, 2, 8], [15, 16, 17], [3, 1, 5], [9, 10, 11], [7, 6, 18], [12, 13, 14], [19, 20, 21]]
+[[6, 12, 7], [], [], [], [], [], []]
+---
+Year: 2012, Participants: 28, groups: 9, Fights: 6
+{'Switzerland': 1, 'South Korea': 10, 'Thailand': 19, 'Netherlands': 28, 'Georgia': 2, 'Kenya': 11, 'Chinese Taipei': 20, 'New Zealand': 3, 'Germany': 12, 'Czech Republic': 21, 'Belarus': 4, 'Brazil': 13, 'Slovenia': 22, 'China': 5, 'United Kingdom': 14, 'Nigeria': 23, 'Bulgaria': 6, 'Poland': 15, 'Indonesia': 24, 'Sweden': 7, 'Iran': 16, 'Hungary': 25, 'Slovakia': 8, 'Austria': 17, 'Singapore': 26, 'France': 9, 'Russia': 18, 'Australia': 27}
+[[1, 10, 19, 28], [2, 11, 20], [3, 12, 21], [4, 13, 22], [5, 14, 23], [6, 15, 24], [7, 16, 25], [8, 17, 26], [9, 18, 27]]
+[[23, 4, 18, 10], [20, 15, 8], [27, 5, 12], [19, 3, 7], [26, 2, 13], [22, 6, 11], [21, 9, 14], [24, 28, 16], [25, 1, 17]]
+[[14, 8, 4, 25], [11, 27, 17], [12, 19, 9], [7, 26, 5], [18, 21, 2], [13, 23, 6], [10, 24, 3], [15, 22, 28], [16, 20, 1]]
+[[8, 6, 18, 7], [21, 24, 13], [26, 4, 12], [16, 5, 10], [20, 17, 3], [25, 9, 22], [19, 2, 14], [23, 28, 11], [27, 1, 15]]
+[[3, 16, 27, 23], [10, 20, 9], [12, 25, 2], [24, 7, 4], [17, 22, 5], [14, 26, 6], [18, 19, 15], [13, 8, 28], [11, 21, 1]]
+[[10, 26, 16], [], [], [], [], [], [], [], []]
+---
+Year: 2013, Participants: 26, groups: 8, Fights: 6
+{'Indonesia': 1, 'Bulgaria': 9, 'Switzerland': 17, 'Iran': 2, 'Sweden': 10, 'China': 18, 'Austria': 3, 'Thailand': 11, 'Poland': 19, 'Romania': 4, 'New Zealand': 12, 'Chinese Taipei': 20, 'Australia': 5, 'France': 13, 'Croatia': 21, 'Nigeria': 25, 'Russia': 6, 'Singapore': 14, 'Belarus': 22, 'Slovenia': 26, 'United Kingdom': 7, 'Slovakia': 15, 'Czech Republic': 23, 'Germany': 8, 'South Korea': 16, 'Brazil': 24}
+[[1, 9, 17], [2, 10, 18], [3, 11, 19], [4, 12, 20], [5, 13, 21, 25], [6, 14, 22, 26], [7, 15, 23], [8, 16, 24]]
+[[17, 2, 21], [12, 6, 10], [24, 23, 25], [22, 20, 5], [1, 8, 11, 7], [15, 18, 3, 26], [16, 13, 4], [19, 14, 9]]
+[[4, 21, 1], [11, 24, 26], [15, 5, 10], [9, 22, 7], [6, 17, 23, 13], [20, 2, 8, 19], [14, 3, 12], [18, 16, 25]]
+[[21, 22, 15], [9, 4, 6], [23, 11, 2], [13, 18, 12], [10, 20, 14, 16], [7, 24, 5, 19], [3, 25, 1], [17, 26, 8]]
+[[19, 1, 26], [20, 7, 13], [5, 6, 3], [16, 17, 15], [24, 12, 2, 22], [21, 23, 9, 18], [10, 8, 4], [11, 25, 14]]
+[[16, 14, 17], [], [], [], [], [], [], []]
+---
+Year: 2014, Participants: 28, groups: 9, Fights: 6
+{'Sweden': 1, 'Czech Republic': 10, 'South Korea': 19, 'Ukraine': 28, 'Bulgaria': 2, 'Chinese Taipei': 11, 'Thailand': 20, 'Germany': 3, 'Nigeria': 12, 'Slovenia': 21, 'Singapore': 4, 'Hungary': 13, 'China': 22, 'Brazil': 5, 'Georgia': 14, 'Australia': 23, 'United Arab Em': 6, 'Austria': 15, 'New Zealand': 24, 'Macao': 7, 'Slovakia': 16, 'Croatia': 25, 'Russia': 8, 'Switzerland': 17, 'Belarus': 26, 'United Kingdom': 9, 'Poland': 18, 'Romania': 27}
+[[1, 10, 19, 28], [2, 11, 20], [3, 12, 21], [4, 13, 22], [5, 14, 23], [6, 15, 24], [7, 16, 25], [8, 17, 26], [9, 18, 27]]
+[[23, 4, 12, 10], [20, 15, 8], [27, 3, 14], [19, 9, 7], [26, 2, 13], [22, 6, 11], [21, 5, 18], [24, 28, 16], [25, 1, 17]]
+[[14, 8, 4, 25], [11, 21, 17], [18, 19, 3], [7, 26, 5], [12, 27, 2], [13, 23, 6], [10, 24, 9], [15, 22, 28], [16, 20, 1]]
+[[8, 6, 12, 7], [27, 24, 13], [20, 17, 9], [16, 5, 10], [26, 4, 18], [25, 3, 22], [19, 2, 14], [23, 28, 11], [21, 1, 15]]
+[[9, 16, 21, 23], [18, 25, 2], [10, 20, 3], [24, 7, 4], [17, 22, 5], [14, 26, 6], [12, 19, 15], [13, 8, 28], [11, 27, 1]]
+[[4, 22, 18, 16], [], [], [], [], [], [], [], []]
+---
+Year: 2015, Participants: 27, groups: 9, Fights: 6
+{'Singapore': 1, 'Poland': 10, 'Romania': 19, 'United States': 2, 'United Kingdom': 11, 'Brazil': 20, 'Australia': 3, 'New Zealand': 12, 'Bulgaria': 21, 'Iran': 4, 'China': 13, 'Switzerland': 22, 'Kenya': 5, 'Ukraine': 14, 'Macao': 23, 'Sweden': 6, 'Chinese Taipei': 15, 'Czech Republic': 24, 'Slovakia': 7, 'Belarus': 16, 'South Korea': 25, 'Nigeria': 8, 'Hungary': 17, 'Austria': 26, 'Russia': 9, 'Germany': 18, 'Thailand': 27}
+[[1, 10, 19], [2, 11, 20], [3, 12, 21], [4, 13, 22], [5, 14, 23], [6, 15, 24], [7, 16, 25], [8, 17, 26], [9, 18, 27]]
+[[26, 1, 18], [27, 2, 10], [19, 3, 11], [20, 4, 12], [21, 5, 13], [22, 6, 14], [23, 7, 15], [24, 8, 16], [25, 9, 17]]
+[[17, 24, 1], [18, 25, 2], [10, 26, 3], [11, 27, 4], [12, 19, 5], [13, 20, 6], [14, 21, 7], [15, 22, 8], [16, 23, 9]]
+[[22, 1, 16], [23, 2, 17], [24, 3, 18], [25, 4, 10], [26, 5, 11], [27, 6, 12], [19, 7, 13], [20, 8, 14], [21, 9, 15]]
+[[15, 20, 1], [16, 21, 2], [17, 22, 3], [18, 23, 4], [10, 24, 5], [11, 25, 6], [12, 26, 7], [13, 27, 8], [14, 19, 9]]
+[[13, 10, 1], [], [], [], [], [], [], [], []]
+---
+Year: 2016, Participants: 29, groups: 9, Fights: 6
+{'Poland': 1, 'Germany': 10, 'Romania': 19, 'China': 2, 'United States': 11, 'South Korea': 20, 'New Zealand': 3, 'Singapore': 12, 'Austria': 21, 'Belarus': 4, 'Slovakia': 13, 'United Kingdom': 22, 'Chinese Taipei': 5, 'Ukraine': 14, 'Bulgaria': 23, 'Russia': 6, 'Croatia': 15, 'Macao': 24, 'Sweden': 7, 'Canada': 16, 'Czech Republic': 25, 'Pakistan': 8, 'Georgia': 17, 'Australia': 26, 'Thailand': 28, 'Hungary': 9, 'Brazil': 18, 'Switzerland': 27, 'Iran': 29}
+[[1, 10, 19], [2, 11, 20], [3, 12, 21], [4, 13, 22], [5, 14, 23], [6, 15, 24], [7, 16, 25], [8, 17, 26, 28], [9, 18, 27, 29]]
+[[27, 2, 10], [25, 5, 17], [19, 4, 11], [28, 6, 12], [7, 9, 14], [23, 1, 18], [21, 8, 15], [16, 3, 29, 22], [20, 26, 13, 24]]
+[[11, 26, 3], [29, 19, 5], [12, 20, 9], [13, 23, 6], [17, 24, 2], [15, 22, 1], [16, 27, 8], [18, 21, 7, 10], [14, 28, 4, 25]]
+[[20, 3, 14], [26, 2, 29], [19, 9, 28], [22, 6, 18], [21, 5, 11], [24, 1, 16], [25, 8, 10], [23, 4, 12, 17], [27, 7, 15, 13]]
+[[17, 27, 3], [29, 24, 4], [10, 22, 5], [14, 19, 6], [26, 12, 7], [13, 28, 1], [18, 20, 8], [2, 21, 16, 23], [11, 25, 9, 15]]
+[[5, 27, 10, 12], [], [], [], [], [], [], [], []]
+---
+Year: 2017, Participants: 30, groups: 10, Fights: 6
+{'Chinese\xa0Taipei': 1, 'Bulgaria': 11, 'Slovakia': 21, 'Sweden': 2, 'Germany': 12, 'Georgia': 22, 'Switzerland': 3, 'United States': 13, 'Russia': 23, 'United\xa0Kingdom': 4, 'Macao': 14, 'Hungary': 24, 'Belarus': 5, 'Poland': 15, 'Brazil': 25, 'Azerbaijan': 6, 'Canada': 16, 'New\xa0Zealand': 26, 'Ukraine': 7, 'Serbia': 17, 'China': 27, 'Pakistan': 8, 'Australia': 18, 'Singapore': 28, 'Austria': 9, 'Romania': 19, 'South\xa0Korea': 29, 'Iran': 10, 'Thailand': 20, 'Czech\xa0Republic': 30}
+[[1, 11, 21], [2, 12, 22], [3, 13, 23], [4, 14, 24], [5, 15, 25], [6, 16, 26], [7, 17, 27], [8, 18, 28], [9, 19, 29], [10, 20, 30]]
+[[29, 1, 20], [30, 2, 11], [21, 3, 12], [22, 4, 13], [23, 5, 14], [24, 6, 15], [25, 7, 16], [26, 8, 17], [27, 9, 18], [28, 10, 19]]
+[[19, 27, 1], [20, 28, 2], [11, 29, 3], [12, 30, 4], [13, 21, 5], [14, 22, 6], [15, 23, 7], [16, 24, 8], [17, 25, 9], [18, 26, 10]]
+[[25, 1, 18], [26, 2, 19], [27, 3, 20], [28, 4, 11], [29, 5, 12], [30, 6, 13], [21, 7, 14], [22, 8, 15], [23, 9, 16], [24, 10, 17]]
+[[17, 23, 1], [18, 24, 2], [19, 25, 3], [20, 26, 4], [11, 27, 5], [12, 28, 6], [13, 29, 7], [14, 30, 8], [15, 21, 9], [16, 22, 10]]
+[[24, 15, 27, 28], [], [], [], [], [], [], [], [], []]
+---
+Year: 2018, Participants: 32, groups: 10, Fights: 6
+{'Iran': 1, 'Belarus': 11, 'Turkey': 21, 'Chile': 31, 'Russia': 2, 'Pakistan': 12, 'Ukraine': 22, 'Georgia': 32, 'Sweden': 3, 'Poland': 13, 'Czech\xa0Republic': 23, 'Australia': 4, 'Chinese\xa0Taipei': 14, 'Serbia': 24, 'Switzerland': 5, 'Austria': 15, 'Germany': 25, 'Brazil': 6, 'South Korea': 16, 'Hungary': 26, 'United States': 7, 'China': 17, 'Thailand': 27, 'Macao': 8, 'Slovakia': 18, 'United\xa0Kingdom': 28, 'Canada': 9, 'India': 19, 'Romania': 29, 'New\xa0Zealand': 10, 'Singapore': 20, 'Bulgaria': 30}
+[[1, 11, 21, 31], [2, 12, 22, 32], [3, 13, 23], [4, 14, 24], [5, 15, 25], [6, 16, 26], [7, 17, 27], [8, 18, 28], [9, 19, 29], [10, 20, 30]]
+[[1, 13, 24, 26], [28, 27, 30, 5], [3, 9, 16], [23, 22, 20], [2, 4, 11], [19, 10, 17], [18, 12, 6], [31, 29, 7], [25, 21, 14], [15, 8, 32]]
+[[7, 19, 4, 6], [29, 3, 12, 14], [10, 15, 26], [28, 2, 21], [24, 8, 27], [13, 9, 20], [25, 31, 32], [30, 22, 11], [5, 1, 18], [17, 23, 16]]
+[[24, 10, 9, 18], [16, 25, 22, 28], [30, 7, 15], [29, 21, 17], [8, 2, 19], [13, 32, 14], [6, 27, 3], [26, 5, 31], [4, 20, 1], [23, 11, 12]]
+[[21, 23, 7, 8], [20, 17, 2, 15], [31, 30, 9], [11, 28, 3], [14, 16, 10], [22, 5, 13], [12, 24, 19], [18, 29, 25], [32, 6, 1], [27, 26, 4]]
+[[25, 16, 17, 20], [], [], [], [], [], [], [], [], []]
+---
+Year: 2019, Participants: 34, groups: 11, Fights: 6
+{'Greece': 1, 'Russia': 12, 'China': 23, 'Iran': 34, 'Pakistan': 2, 'Croatia': 13, 'Sweden': 24, 'Romania': 3, 'Thailand': 14, 'Turkey': 25, 'Hungary': 4, 'Serbia': 15, 'Bulgaria': 26, 'South Korea': 5, 'Macao': 16, 'Ukraine': 27, 'Brazil': 6, 'Austria': 17, 'United Kingdom': 28, 'United States': 7, 'Czech Republic': 18, 'Chinese Taipei': 29, 'Belarus': 8, 'Mexico': 19, 'Canada': 30, 'Georgia': 9, 'India': 20, 'New Zealand': 31, 'Switzerland': 10, 'Poland': 21, 'Singapore': 32, 'Slovakia': 11, 'Germany': 22, 'Australia': 33}
+[[1, 12, 23, 34], [2, 13, 24], [3, 14, 25], [4, 15, 26], [5, 16, 27], [6, 17, 28], [7, 18, 29], [8, 19, 30], [9, 20, 31], [10, 21, 32], [11, 22, 33]]
+[[14, 5, 20, 33], [15, 2, 6], [28, 23, 19], [9, 4, 16], [17, 1, 3], [8, 7, 26], [18, 31, 10], [34, 27, 32], [30, 11, 12], [25, 24, 21], [13, 29, 22]]
+[[10, 3, 8, 2], [31, 25, 19], [29, 33, 23], [24, 9, 11], [17, 26, 5], [12, 18, 15], [13, 30, 7], [27, 22, 4], [34, 20, 28], [32, 1, 16], [14, 6, 21]]
+[[26, 32, 13, 18], [1, 30, 24], [12, 21, 33], [2, 31, 14], [7, 15, 27], [6, 10, 34], [25, 23, 17], [16, 8, 11], [22, 28, 9], [19, 29, 5], [20, 4, 3]]
+[[22, 19, 15, 24], [23, 7, 9], [11, 14, 1], [5, 8, 12], [31, 16, 17], [3, 32, 6], [20, 10, 13], [4, 28, 29], [33, 26, 25], [30, 34, 2], [21, 27, 18]]
+[[23, 10, 22, 32], [], [], [], [], [], [], [], [], [], []]
+---
+Year: 2020, Participants: 11, groups: 4, Fights: 6
+{'China': 1, 'Chinese Taipei': 5, 'Russia': 9, 'Kazakhstan': 2, 'Ukraine': 6, 'Romania': 10, 'Hungary': 3, 'Iran': 7, 'Slovakia': 4, 'Canada': 8, 'Georgia': 11}
+[[1, 5, 9], [2, 6, 10], [3, 7], [4, 8, 11]]
+[[9, 7, 4], [8, 10, 1], [5, 3, 2], [6, 11]]
+[[8, 5], [10, 4, 3], [7, 1, 6], [11, 2, 9]]
+[[1, 2], [4, 5, 6], [3, 8, 9], [10, 7, 11]]
+[[8, 7, 3], [1, 5, 10], [6, 11, 2], [9, 4]]
+[[6, 1, 8], [], [], []]
+---
+Year: 2021, Participants: 15, groups: 5, Fights: 6
+{'Switzerland': 1, 'Slovakia': 6, 'Belarus': 11, 'Pakistan': 2, 'Austria': 7, 'Russia': 12, 'Croatia': 3, 'Greece': 8, 'Hungary': 13, 'Poland': 4, 'Georgia': 9, 'Iran': 14, 'Czech Republic': 5, 'Ukraine': 10, 'Bulgaria': 15}
+[[1, 6, 11], [2, 7, 12], [3, 8, 13], [4, 9, 14], [5, 10, 15]]
+[[15, 14, 11], [1, 4, 3], [13, 2, 6], [12, 10, 8], [9, 5, 7]]
+[[15, 9, 8], [3, 11, 12], [4, 6, 10], [7, 1, 2], [14, 13, 5]]
+[[11, 4, 5], [6, 15, 3], [10, 13, 7], [12, 1, 9], [8, 2, 14]]
+[[4, 7, 15], [14, 12, 6], [13, 11, 9], [5, 8, 1], [2, 3, 10]]
+[[7, 4, 6], [], [], [], []]
+---
+Year: 2022, Participants: 25, groups: 8, Fights: 6
+{'India': 1, 'Greece': 9, 'Pakistan': 17, 'Poland': 25, 'Georgia': 2, 'Germany': 10, 'Ukraine': 18, 'Mexico': 3, 'Turkey': 11, 'Iran': 19, 'Hungary': 4, 'Sweden': 12, 'Switzerland': 20, 'United Kingdom': 5, 'Czech Republic': 13, 'Croatia': 21, 'Canada': 6, 'South Africa': 14, 'Bulgaria': 22, 'Slovakia': 7, 'Brazil': 15, 'Austria': 23, 'Chinese Taipei': 8, 'Singapore': 16, 'Romania': 24}
+[[1, 9, 17, 25], [2, 10, 18], [3, 11, 19], [4, 12, 20], [5, 13, 21], [6, 14, 22], [7, 15, 23], [8, 16, 24]]
+[[3, 8, 21, 6], [14, 20, 5], [19, 4, 13], [15, 22, 12], [24, 2, 25], [16, 7, 9], [18, 23, 1], [17, 10, 11]]
+[[22, 19, 2, 7], [23, 4, 8], [9, 3, 13], [21, 24, 17], [14, 1, 12], [10, 5, 15], [11, 18, 6], [20, 16, 25]]
+[[12, 23, 10, 16], [6, 24, 1], [13, 18, 14], [9, 11, 22], [7, 21, 4], [5, 25, 3], [2, 20, 15], [19, 17, 8]]
+[[24, 15, 4, 18], [13, 7, 11], [17, 3, 20], [23, 6, 2], [22, 1, 5], [12, 8, 9], [16, 19, 14], [25, 21, 10]]
+[[20, 16, 25], [], [], [], [], [], [], []]
+---
+Year: 2023, Participants: 14, groups: 4, Fights: 6
+{'Ukraine': 1, 'Hungary': 5, 'Brazil': 9, 'Thailand': 2, 'Iran': 6, 'Pakistan': 10, 'Mexico': 3, 'Poland': 7, 'Slovakia': 11, 'Czech Republic': 13, 'China': 4, 'Georgia': 8, 'Croatia': 12, 'Bulgaria': 14}
+[[1, 5, 9], [2, 6, 10], [3, 7, 11, 13], [4, 8, 12, 14]]
+[[8, 9, 7], [10, 11, 4], [12, 1, 3, 2], [13, 14, 5, 6]]
+[[6, 7, 2], [13, 4, 1], [8, 10, 14, 3], [9, 5, 11, 12]]
+[[12, 13, 10], [9, 6, 3], [14, 11, 1, 7], [4, 8, 2, 5]]
+[[7, 12, 4], [5, 3, 6], [1, 10, 8, 11], [2, 14, 9, 13]]
+[[2, 11, 7], [], [], []]
+---
+Year: 2024, Participants: 38, groups: 12, Fights: 6
+{'Hong Kong': 1, 'China': 13, 'Sweden': 25, 'New Zealand': 2, 'Poland': 14, 'Canada': 26, 'India': 3, 'Slovakia': 15, 'Czech Republic': 27, 'Uganda': 37, 'South Korea': 4, 'Kazakhstan': 16, 'Thailand': 28, 'United Kingdom': 5, 'Nepal': 17, 'Greece': 29, 'Macao': 6, 'Hungary': 18, 'Iran': 30, 'Brazil': 7, 'Serbia': 19, 'Australia': 31, 'Croatia': 8, 'Georgia': 20, 'Slovenia': 32, 'United States': 38, 'Germany': 9, 'Italy': 21, 'Switzerland': 33, 'Ukraine': 10, 'Austria': 22, 'Pakistan': 34, 'Turkey': 11, 'Romania': 23, 'Bulgaria': 35, 'Mexico': 12, 'Singapore': 24, 'Chinese Taipei': 36}
+[[1, 13, 25], [2, 14, 26], [3, 15, 27, 37], [4, 16, 28], [5, 17, 29], [6, 18, 30], [7, 19, 31], [8, 20, 32, 38], [9, 21, 33], [10, 22, 34], [11, 23, 35], [12, 24, 36]]
+[[24, 18, 3], [4, 5, 20], [28, 2, 21, 17], [32, 10, 33], [27, 14, 38], [26, 12, 35], [15, 7, 1], [16, 13, 9, 11], [29, 36, 34], [22, 30, 31], [37, 6, 23], [8, 25, 19]]
+[[11, 28, 8], [17, 26, 3], [33, 15, 5], [21, 31, 36], [20, 7, 14], [10, 1, 2], [32, 34, 4], [35, 37, 24, 22], [38, 25, 6], [29, 19, 13], [23, 9, 18], [27, 30, 12]]
+[[18, 35, 25], [19, 33, 24], [31, 10, 29, 12], [13, 2, 30], [14, 3, 32], [15, 22, 11], [26, 27, 4], [36, 9, 7], [28, 1, 37], [6, 21, 20], [17, 34, 8], [38, 23, 5]]
+[[22, 32, 27], [24, 4, 10], [1, 8, 6, 26], [21, 38, 37], [3, 29, 28], [30, 35, 9], [12, 33, 20], [2, 19, 23], [25, 31, 14], [34, 5, 13], [7, 11, 17], [18, 36, 15]]
+[[14, 10, 36, 24], [], [], [], [], [], [], [], [], [], [], []]
+Bracket[2] teams mismatch. missing={'Kazakhstan'}, extra=set()
+Bracket[3] teams mismatch. missing={'Kazakhstan'}, extra=set()
+Bracket[4] teams mismatch. missing={'Kazakhstan'}, extra=set()
+---
+Year: 2025, Participants: 35, groups: 11, Fights: 6
+{'Switzerland': 1, 'South Africa': 12, 'Macao': 23, 'Austria': 2, 'Czech Republic': 13, 'Uzbekistan': 24, 'Brazil': 3, 'Iran': 14, 'Croatia': 25, 'Bulgaria': 4, 'Hong Kong': 15, 'China': 26, 'Serbia': 5, 'Sweden': 16, 'Kazakhstan': 27, 'Thailand': 6, 'Ukraine': 17, 'India': 28, 'Mexico': 34, 'Poland': 7, 'Nepal': 18, 'Chinese Taipei': 29, 'Canada': 8, 'Germany': 19, 'Singapore': 30, 'Hungary': 9, 'Greece': 20, 'South Korea': 31, 'Italy': 10, 'United Kingdom': 21, 'Slovakia': 32, 'New Zealand': 11, 'United States': 22, 'Georgia': 33, 'Australia': 35}
+[[1, 12, 23], [2, 13, 24], [3, 14, 25], [4, 15, 26], [5, 16, 27], [6, 17, 28, 34], [7, 18, 29], [8, 19, 30], [9, 20, 31], [10, 21, 32], [11, 22, 33, 35]]
+[[29, 1, 22], [12, 25, 13], [6, 21, 9], [7, 8, 35], [19, 17, 4], [23, 20, 10, 24], [18, 26, 14], [34, 33, 16], [3, 28, 27], [32, 11, 31], [15, 5, 2, 30]]
+[[16, 22, 12], [5, 7, 20], [31, 6, 35], [27, 19, 10], [24, 29, 32], [4, 25, 8, 1], [9, 11, 17], [13, 15, 34], [30, 23, 18], [26, 2, 3], [33, 28, 21, 14]]
+[[2, 14, 8], [15, 33, 17], [23, 5, 21], [28, 26, 1], [34, 4, 30], [27, 29, 9, 13], [11, 6, 24], [20, 35, 19], [25, 10, 16], [22, 31, 7], [32, 18, 3, 12]]
+[[29, 2, 11], [22, 24, 5], [8, 9, 28], [21, 34, 25], [17, 13, 20], [14, 12, 7, 15], [33, 3, 4], [30, 32, 6], [10, 1, 18], [35, 27, 23], [31, 16, 26, 19]]
+[[26, 19, 32, 30], [], [], [], [], [], [], [], [], [], []]
+---
