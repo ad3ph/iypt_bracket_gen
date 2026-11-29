@@ -1,0 +1,339 @@
+TOURNAMENT BRACKETS for 16 teams and 2 fights
+Performed 500 genetic optimization attempts
+Fu for every found bracket: [10.8, 10.8, 10.8, 10.8, 10.8, 10.8, 10.8, 10.8, 10.8, 12.45, 10.8, 10.8, 10.8, 11.0, 12.55, 11.0, 11.0, 10.8, 10.8, 10.8, 10.8, 12.45, 10.8, 11.0, 10.8, 10.8, 10.8, 10.8, 10.8, 10.8, 12.45, 10.8, 10.8, 12.55, 10.8, 10.8, 10.8, 10.8, 10.8, 12.45, 10.8, 10.8, 10.8, 12.45, 10.8, 10.8, 10.8, 10.8, 10.8, 10.8, 10.8, 11.0, 10.8, 10.8, 10.8, 12.45, 10.8, 10.8, 10.9, 11.0, 11.0, 10.8, 10.8, 10.8, 12.45, 10.8, 10.8, 10.8, 11.0, 10.9, 10.8, 10.8, 12.45, 10.9, 11.0, 11.0, 10.8, 10.8, 10.9, 10.8, 10.8, 10.8, 10.8, 12.55, 10.8, 10.8, 10.8, 10.8, 12.65, 10.8, 10.8, 10.9, 10.8, 10.8, 10.8, 10.8, 10.8, 10.8, 10.8, 10.9, 10.9, 12.45, 10.8, 12.45, 10.8, 10.8, 10.8, 10.8, 11.2, 10.8, 10.8, 10.8, 12.55, 12.45, 10.8, 10.9, 10.9, 10.9, 10.8, 10.8, 10.8, 11.0, 10.8, 12.45, 10.8, 10.8, 12.45, 10.8, 10.8, 12.45, 10.8, 10.8, 11.1, 10.8, 10.8, 12.65, 10.8, 11.0, 10.8, 10.8, 12.45, 10.8, 10.9, 10.8, 10.8, 12.45, 10.8, 11.0, 12.45, 10.8, 10.8, 11.0, 10.8, 10.8, 11.0, 12.45, 10.8, 10.8, 10.8, 10.8, 10.8, 10.8, 12.45, 10.8, 10.8, 10.8, 10.8, 10.8, 10.8, 11.0, 10.8, 10.8, 12.55, 10.8, 11.1, 10.8, 10.8, 11.0, 12.45, 10.8, 10.8, 10.8, 10.8, 10.8, 11.0, 10.8, 10.8, 10.8, 10.8, 10.8, 10.8, 12.55, 10.8, 10.8, 10.8, 10.8, 11.0, 10.8, 10.8, 10.8, 10.8, 12.45, 10.8, 10.9, 10.8, 12.55, 12.45, 10.8, 12.55, 10.8, 12.45, 10.8, 10.8, 12.45, 10.9, 12.45, 10.8, 12.45, 10.8, 12.45, 10.8, 12.45, 10.8, 10.8, 10.8, 10.8, 10.8, 10.8, 11.0, 10.8, 10.8, 10.8, 10.8, 10.9, 10.8, 10.8, 10.8, 10.8, 11.0, 10.9, 10.8, 10.8, 10.9, 10.8, 10.8, 10.8, 10.8, 10.8, 10.9, 10.8, 10.8, 10.8, 12.45, 10.8, 10.8, 10.8, 10.8, 10.8, 10.8, 10.8, 10.8, 11.0, 10.8, 10.8, 10.8, 12.45, 10.8, 12.45, 10.8, 10.8, 10.8, 10.9, 10.8, 10.8, 10.8, 10.8, 10.8, 10.9, 10.8, 10.9, 10.8, 10.8, 10.8, 10.8, 10.8, 11.0, 10.8, 10.8, 10.9, 10.9, 10.8, 10.8, 12.45, 12.45, 10.8, 10.8, 10.8, 12.45, 10.8, 10.8, 11.1, 10.8, 10.8, 10.8, 12.45, 10.9, 12.45, 10.8, 10.9, 12.45, 10.8, 12.45, 12.45, 10.8, 10.8, 10.8, 10.8, 10.8, 10.8, 12.45, 12.45, 12.45, 10.8, 10.8, 10.8, 10.8, 10.8, 12.55, 10.8, 10.8, 12.55, 10.8, 10.8, 11.0, 12.45, 10.8, 10.8, 10.8, 12.45, 10.8, 10.8, 12.45, 10.8, 10.8, 11.0, 10.8, 10.8, 10.8, 12.45, 11.0, 10.8, 12.55, 10.8, 10.8, 10.8, 10.9, 11.0, 12.45, 12.55, 10.8, 12.45, 10.8, 10.8, 10.8, 11.0, 10.8, 10.8, 10.8, 10.8, 12.45, 10.8, 12.45, 10.8, 10.8, 10.8, 10.8, 10.8, 10.8, 10.8, 10.8, 10.8, 12.45, 10.8, 11.0, 10.8, 10.8, 10.8, 10.8, 10.8, 10.8, 12.45, 10.8, 10.8, 10.8, 10.8, 10.8, 12.45, 10.9, 10.8, 10.8, 10.8, 10.8, 10.8, 10.8, 10.8, 10.8, 10.8, 10.8, 11.0, 10.8, 10.8, 10.8, 10.8, 12.65, 11.3, 12.45, 10.8, 10.8, 10.8, 10.8, 10.8, 10.8, 10.8, 10.8, 10.8, 10.8, 10.8, 10.8, 10.8, 10.8, 10.8, 10.8, 10.8, 10.8, 11.0, 12.45, 10.8, 10.8, 10.8, 10.8, 10.8, 10.8, 12.45, 10.8, 10.8, 11.0, 12.45, 11.0, 10.8, 12.55, 10.8, 10.8, 10.8, 10.8, 12.55, 10.8, 10.8, 10.8, 10.8, 10.8, 11.0, 10.8, 12.55, 10.8, 10.9, 10.8, 10.8, 12.45, 11.0, 12.45, 11.0, 12.45, 10.8, 12.55, 10.8, 10.8, 10.8, 10.8, 10.8, 11.0, 10.8, 10.8, 10.8, 10.8, 10.9, 10.8, 10.9, 10.8, 10.8, 10.8, 12.45, 10.8, 10.8, 10.8, 10.8, 10.8, 10.8, 10.8, 11.1, 11.0]
+Best 5 Fu are: [10.8, 10.8, 10.8, 10.8, 10.8]
+Following are best brackets with their short stats
+
+Recommended bracket:
+Fight 1:
+Room 1: [8, 11, 1, 4]
+Room 2: [12, 13, 10]
+Room 3: [3, 15, 7]
+Room 4: [6, 9, 5]
+Room 5: [14, 16, 2]
+Fight 2:
+Room 1: [9, 12, 15, 16]
+Room 2: [7, 1, 6]
+Room 3: [5, 4, 14]
+Room 4: [13, 2, 8]
+Room 5: [11, 10, 3]
+Fu = 10.8
+FU METRIC RESULTS
+Meets matrix
+[[0 0 0 1 0 1 1 1 0 0 1 0 0 0 0 0]
+ [0 0 0 0 0 0 0 1 0 0 0 0 1 1 0 1]
+ [0 0 0 0 0 0 1 0 0 1 1 0 0 0 1 0]
+ [1 0 0 0 1 0 0 1 0 0 1 0 0 1 0 0]
+ [0 0 0 1 0 1 0 0 1 0 0 0 0 1 0 0]
+ [1 0 0 0 1 0 1 0 1 0 0 0 0 0 0 0]
+ [1 0 1 0 0 1 0 0 0 0 0 0 0 0 1 0]
+ [1 1 0 1 0 0 0 0 0 0 1 0 1 0 0 0]
+ [0 0 0 0 1 1 0 0 0 0 0 1 0 0 1 1]
+ [0 0 1 0 0 0 0 0 0 0 1 1 1 0 0 0]
+ [1 0 1 1 0 0 0 1 0 1 0 0 0 0 0 0]
+ [0 0 0 0 0 0 0 0 1 1 0 0 1 0 1 1]
+ [0 1 0 0 0 0 0 1 0 1 0 1 0 0 0 0]
+ [0 1 0 1 1 0 0 0 0 0 0 0 0 0 0 1]
+ [0 0 1 0 0 0 1 0 1 0 0 1 0 0 0 1]
+ [0 1 0 0 0 0 0 0 1 0 0 1 0 1 1 0]]
+
+Team           |  A B C D E F G H I J K L M N O P
+4-Team Fights  |  1 0 0 1 0 0 0 1 1 0 1 1 0 0 1 1
+First reporter |  0 0 1 0 1 1 1 1 1 0 1 1 1 1 0 0
+First opponent |  1 1 0 1 0 0 0 0 1 1 1 1 1 0 1 1
+First reviewer |  1 1 1 0 1 1 1 1 0 1 0 0 0 1 1 0
+First observer |  0 0 0 1 0 0 0 0 0 0 0 0 0 0 0 1
+Room 1         |  1 0 0 1 0 0 0 1 1 0 1 1 0 0 1 1
+Room 2         |  1 0 0 0 0 1 1 0 0 1 0 1 1 0 0 0
+Room 3         |  0 0 1 1 1 0 1 0 0 0 0 0 0 1 1 0
+Room 4         |  0 1 0 0 1 1 0 1 1 0 0 0 1 0 0 0
+Room 5         |  0 1 1 0 0 0 0 0 0 1 1 0 0 1 0 1
+Consequent 4TF |  0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+
+Uncalibrated coefficients:
+Meets =  0.0
+Four-Team fights =  1.0
+First roles =  16
+Room visits =  16
+Consequent Four-Team fights =  0
+
+Calibrated coefficients:
+Meets =  0.0
+Four-Team fights =  2.0
+First roles =  16
+Room visits =  16
+Consequent Four-Team fights =  0
+
+Weights are  {'meets': 3, 'four_teams_total': 3, 'first_roles': 0.2, 'room_visits': 0.1, 'consequent_fours': 0.2}
+
+Fu = 10.8
+
+(coefficients are calibrated such way that a perfect bracket has Fu = 0 and a bracket with one basic disturbance with WEIGHT = 1 has Fu = 1)
+________________
+
+Fight 1:
+Room 1: [8, 11, 1, 4]
+Room 2: [12, 13, 10]
+Room 3: [3, 15, 7]
+Room 4: [6, 9, 5]
+Room 5: [14, 16, 2]
+Fight 2:
+Room 1: [9, 12, 15, 16]
+Room 2: [7, 1, 6]
+Room 3: [5, 4, 14]
+Room 4: [13, 2, 8]
+Room 5: [11, 10, 3]
+Fu = 10.8
+FU METRIC RESULTS
+Meets matrix
+[[0 0 0 1 0 1 1 1 0 0 1 0 0 0 0 0]
+ [0 0 0 0 0 0 0 1 0 0 0 0 1 1 0 1]
+ [0 0 0 0 0 0 1 0 0 1 1 0 0 0 1 0]
+ [1 0 0 0 1 0 0 1 0 0 1 0 0 1 0 0]
+ [0 0 0 1 0 1 0 0 1 0 0 0 0 1 0 0]
+ [1 0 0 0 1 0 1 0 1 0 0 0 0 0 0 0]
+ [1 0 1 0 0 1 0 0 0 0 0 0 0 0 1 0]
+ [1 1 0 1 0 0 0 0 0 0 1 0 1 0 0 0]
+ [0 0 0 0 1 1 0 0 0 0 0 1 0 0 1 1]
+ [0 0 1 0 0 0 0 0 0 0 1 1 1 0 0 0]
+ [1 0 1 1 0 0 0 1 0 1 0 0 0 0 0 0]
+ [0 0 0 0 0 0 0 0 1 1 0 0 1 0 1 1]
+ [0 1 0 0 0 0 0 1 0 1 0 1 0 0 0 0]
+ [0 1 0 1 1 0 0 0 0 0 0 0 0 0 0 1]
+ [0 0 1 0 0 0 1 0 1 0 0 1 0 0 0 1]
+ [0 1 0 0 0 0 0 0 1 0 0 1 0 1 1 0]]
+
+Team           |  A B C D E F G H I J K L M N O P
+4-Team Fights  |  1 0 0 1 0 0 0 1 1 0 1 1 0 0 1 1
+First reporter |  0 0 1 0 1 1 1 1 1 0 1 1 1 1 0 0
+First opponent |  1 1 0 1 0 0 0 0 1 1 1 1 1 0 1 1
+First reviewer |  1 1 1 0 1 1 1 1 0 1 0 0 0 1 1 0
+First observer |  0 0 0 1 0 0 0 0 0 0 0 0 0 0 0 1
+Room 1         |  1 0 0 1 0 0 0 1 1 0 1 1 0 0 1 1
+Room 2         |  1 0 0 0 0 1 1 0 0 1 0 1 1 0 0 0
+Room 3         |  0 0 1 1 1 0 1 0 0 0 0 0 0 1 1 0
+Room 4         |  0 1 0 0 1 1 0 1 1 0 0 0 1 0 0 0
+Room 5         |  0 1 1 0 0 0 0 0 0 1 1 0 0 1 0 1
+Consequent 4TF |  0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+
+Uncalibrated coefficients:
+Meets =  0.0
+Four-Team fights =  1.0
+First roles =  16
+Room visits =  16
+Consequent Four-Team fights =  0
+
+Calibrated coefficients:
+Meets =  0.0
+Four-Team fights =  2.0
+First roles =  16
+Room visits =  16
+Consequent Four-Team fights =  0
+
+Weights are  {'meets': 3, 'four_teams_total': 3, 'first_roles': 0.2, 'room_visits': 0.1, 'consequent_fours': 0.2}
+
+Fu = 10.8
+
+(coefficients are calibrated such way that a perfect bracket has Fu = 0 and a bracket with one basic disturbance with WEIGHT = 1 has Fu = 1)
+________________
+
+Fight 1:
+Room 1: [8, 11, 1, 4]
+Room 2: [12, 13, 10]
+Room 3: [3, 15, 7]
+Room 4: [6, 9, 5]
+Room 5: [14, 16, 2]
+Fight 2:
+Room 1: [9, 12, 15, 16]
+Room 2: [7, 1, 6]
+Room 3: [5, 4, 14]
+Room 4: [13, 2, 8]
+Room 5: [11, 10, 3]
+Fu = 10.8
+FU METRIC RESULTS
+Meets matrix
+[[0 0 0 1 0 1 1 1 0 0 1 0 0 0 0 0]
+ [0 0 0 0 0 0 0 1 0 0 0 0 1 1 0 1]
+ [0 0 0 0 0 0 1 0 0 1 1 0 0 0 1 0]
+ [1 0 0 0 1 0 0 1 0 0 1 0 0 1 0 0]
+ [0 0 0 1 0 1 0 0 1 0 0 0 0 1 0 0]
+ [1 0 0 0 1 0 1 0 1 0 0 0 0 0 0 0]
+ [1 0 1 0 0 1 0 0 0 0 0 0 0 0 1 0]
+ [1 1 0 1 0 0 0 0 0 0 1 0 1 0 0 0]
+ [0 0 0 0 1 1 0 0 0 0 0 1 0 0 1 1]
+ [0 0 1 0 0 0 0 0 0 0 1 1 1 0 0 0]
+ [1 0 1 1 0 0 0 1 0 1 0 0 0 0 0 0]
+ [0 0 0 0 0 0 0 0 1 1 0 0 1 0 1 1]
+ [0 1 0 0 0 0 0 1 0 1 0 1 0 0 0 0]
+ [0 1 0 1 1 0 0 0 0 0 0 0 0 0 0 1]
+ [0 0 1 0 0 0 1 0 1 0 0 1 0 0 0 1]
+ [0 1 0 0 0 0 0 0 1 0 0 1 0 1 1 0]]
+
+Team           |  A B C D E F G H I J K L M N O P
+4-Team Fights  |  1 0 0 1 0 0 0 1 1 0 1 1 0 0 1 1
+First reporter |  0 0 1 0 1 1 1 1 1 0 1 1 1 1 0 0
+First opponent |  1 1 0 1 0 0 0 0 1 1 1 1 1 0 1 1
+First reviewer |  1 1 1 0 1 1 1 1 0 1 0 0 0 1 1 0
+First observer |  0 0 0 1 0 0 0 0 0 0 0 0 0 0 0 1
+Room 1         |  1 0 0 1 0 0 0 1 1 0 1 1 0 0 1 1
+Room 2         |  1 0 0 0 0 1 1 0 0 1 0 1 1 0 0 0
+Room 3         |  0 0 1 1 1 0 1 0 0 0 0 0 0 1 1 0
+Room 4         |  0 1 0 0 1 1 0 1 1 0 0 0 1 0 0 0
+Room 5         |  0 1 1 0 0 0 0 0 0 1 1 0 0 1 0 1
+Consequent 4TF |  0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+
+Uncalibrated coefficients:
+Meets =  0.0
+Four-Team fights =  1.0
+First roles =  16
+Room visits =  16
+Consequent Four-Team fights =  0
+
+Calibrated coefficients:
+Meets =  0.0
+Four-Team fights =  2.0
+First roles =  16
+Room visits =  16
+Consequent Four-Team fights =  0
+
+Weights are  {'meets': 3, 'four_teams_total': 3, 'first_roles': 0.2, 'room_visits': 0.1, 'consequent_fours': 0.2}
+
+Fu = 10.8
+
+(coefficients are calibrated such way that a perfect bracket has Fu = 0 and a bracket with one basic disturbance with WEIGHT = 1 has Fu = 1)
+________________
+
+Fight 1:
+Room 1: [8, 11, 1, 4]
+Room 2: [12, 13, 10]
+Room 3: [3, 15, 7]
+Room 4: [6, 9, 5]
+Room 5: [14, 16, 2]
+Fight 2:
+Room 1: [9, 12, 15, 16]
+Room 2: [7, 1, 6]
+Room 3: [5, 4, 14]
+Room 4: [13, 2, 8]
+Room 5: [11, 10, 3]
+Fu = 10.8
+FU METRIC RESULTS
+Meets matrix
+[[0 0 0 1 0 1 1 1 0 0 1 0 0 0 0 0]
+ [0 0 0 0 0 0 0 1 0 0 0 0 1 1 0 1]
+ [0 0 0 0 0 0 1 0 0 1 1 0 0 0 1 0]
+ [1 0 0 0 1 0 0 1 0 0 1 0 0 1 0 0]
+ [0 0 0 1 0 1 0 0 1 0 0 0 0 1 0 0]
+ [1 0 0 0 1 0 1 0 1 0 0 0 0 0 0 0]
+ [1 0 1 0 0 1 0 0 0 0 0 0 0 0 1 0]
+ [1 1 0 1 0 0 0 0 0 0 1 0 1 0 0 0]
+ [0 0 0 0 1 1 0 0 0 0 0 1 0 0 1 1]
+ [0 0 1 0 0 0 0 0 0 0 1 1 1 0 0 0]
+ [1 0 1 1 0 0 0 1 0 1 0 0 0 0 0 0]
+ [0 0 0 0 0 0 0 0 1 1 0 0 1 0 1 1]
+ [0 1 0 0 0 0 0 1 0 1 0 1 0 0 0 0]
+ [0 1 0 1 1 0 0 0 0 0 0 0 0 0 0 1]
+ [0 0 1 0 0 0 1 0 1 0 0 1 0 0 0 1]
+ [0 1 0 0 0 0 0 0 1 0 0 1 0 1 1 0]]
+
+Team           |  A B C D E F G H I J K L M N O P
+4-Team Fights  |  1 0 0 1 0 0 0 1 1 0 1 1 0 0 1 1
+First reporter |  0 0 1 0 1 1 1 1 1 0 1 1 1 1 0 0
+First opponent |  1 1 0 1 0 0 0 0 1 1 1 1 1 0 1 1
+First reviewer |  1 1 1 0 1 1 1 1 0 1 0 0 0 1 1 0
+First observer |  0 0 0 1 0 0 0 0 0 0 0 0 0 0 0 1
+Room 1         |  1 0 0 1 0 0 0 1 1 0 1 1 0 0 1 1
+Room 2         |  1 0 0 0 0 1 1 0 0 1 0 1 1 0 0 0
+Room 3         |  0 0 1 1 1 0 1 0 0 0 0 0 0 1 1 0
+Room 4         |  0 1 0 0 1 1 0 1 1 0 0 0 1 0 0 0
+Room 5         |  0 1 1 0 0 0 0 0 0 1 1 0 0 1 0 1
+Consequent 4TF |  0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+
+Uncalibrated coefficients:
+Meets =  0.0
+Four-Team fights =  1.0
+First roles =  16
+Room visits =  16
+Consequent Four-Team fights =  0
+
+Calibrated coefficients:
+Meets =  0.0
+Four-Team fights =  2.0
+First roles =  16
+Room visits =  16
+Consequent Four-Team fights =  0
+
+Weights are  {'meets': 3, 'four_teams_total': 3, 'first_roles': 0.2, 'room_visits': 0.1, 'consequent_fours': 0.2}
+
+Fu = 10.8
+
+(coefficients are calibrated such way that a perfect bracket has Fu = 0 and a bracket with one basic disturbance with WEIGHT = 1 has Fu = 1)
+________________
+
+Fight 1:
+Room 1: [8, 11, 1, 4]
+Room 2: [12, 13, 10]
+Room 3: [3, 15, 7]
+Room 4: [6, 9, 5]
+Room 5: [14, 16, 2]
+Fight 2:
+Room 1: [9, 12, 15, 16]
+Room 2: [7, 1, 6]
+Room 3: [5, 4, 14]
+Room 4: [13, 2, 8]
+Room 5: [11, 10, 3]
+Fu = 10.8
+FU METRIC RESULTS
+Meets matrix
+[[0 0 0 1 0 1 1 1 0 0 1 0 0 0 0 0]
+ [0 0 0 0 0 0 0 1 0 0 0 0 1 1 0 1]
+ [0 0 0 0 0 0 1 0 0 1 1 0 0 0 1 0]
+ [1 0 0 0 1 0 0 1 0 0 1 0 0 1 0 0]
+ [0 0 0 1 0 1 0 0 1 0 0 0 0 1 0 0]
+ [1 0 0 0 1 0 1 0 1 0 0 0 0 0 0 0]
+ [1 0 1 0 0 1 0 0 0 0 0 0 0 0 1 0]
+ [1 1 0 1 0 0 0 0 0 0 1 0 1 0 0 0]
+ [0 0 0 0 1 1 0 0 0 0 0 1 0 0 1 1]
+ [0 0 1 0 0 0 0 0 0 0 1 1 1 0 0 0]
+ [1 0 1 1 0 0 0 1 0 1 0 0 0 0 0 0]
+ [0 0 0 0 0 0 0 0 1 1 0 0 1 0 1 1]
+ [0 1 0 0 0 0 0 1 0 1 0 1 0 0 0 0]
+ [0 1 0 1 1 0 0 0 0 0 0 0 0 0 0 1]
+ [0 0 1 0 0 0 1 0 1 0 0 1 0 0 0 1]
+ [0 1 0 0 0 0 0 0 1 0 0 1 0 1 1 0]]
+
+Team           |  A B C D E F G H I J K L M N O P
+4-Team Fights  |  1 0 0 1 0 0 0 1 1 0 1 1 0 0 1 1
+First reporter |  0 0 1 0 1 1 1 1 1 0 1 1 1 1 0 0
+First opponent |  1 1 0 1 0 0 0 0 1 1 1 1 1 0 1 1
+First reviewer |  1 1 1 0 1 1 1 1 0 1 0 0 0 1 1 0
+First observer |  0 0 0 1 0 0 0 0 0 0 0 0 0 0 0 1
+Room 1         |  1 0 0 1 0 0 0 1 1 0 1 1 0 0 1 1
+Room 2         |  1 0 0 0 0 1 1 0 0 1 0 1 1 0 0 0
+Room 3         |  0 0 1 1 1 0 1 0 0 0 0 0 0 1 1 0
+Room 4         |  0 1 0 0 1 1 0 1 1 0 0 0 1 0 0 0
+Room 5         |  0 1 1 0 0 0 0 0 0 1 1 0 0 1 0 1
+Consequent 4TF |  0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+
+Uncalibrated coefficients:
+Meets =  0.0
+Four-Team fights =  1.0
+First roles =  16
+Room visits =  16
+Consequent Four-Team fights =  0
+
+Calibrated coefficients:
+Meets =  0.0
+Four-Team fights =  2.0
+First roles =  16
+Room visits =  16
+Consequent Four-Team fights =  0
+
+Weights are  {'meets': 3, 'four_teams_total': 3, 'first_roles': 0.2, 'room_visits': 0.1, 'consequent_fours': 0.2}
+
+Fu = 10.8
+
+(coefficients are calibrated such way that a perfect bracket has Fu = 0 and a bracket with one basic disturbance with WEIGHT = 1 has Fu = 1)
+________________
+
+
+FINISHED

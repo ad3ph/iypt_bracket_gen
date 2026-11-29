@@ -1,35 +1,8 @@
-from copy import deepcopy
 import random
 import numpy as np
-from src.generator import generate_bracket_list
-from src.genetic_generator import random_swap
 from src.fast_opt import run_batch, to_list
-from .dumper import Dumper
-import pickle as pkl
-
-#We are giving weights in order for the 'basic' disturbances in bracket make the partial coefficients equal to nearly 1
-CALIBRATION_COEFFICIENTS = dict(
-    meets=0.5,
-    four_teams_total=2,
-    first_roles=1,
-    room_visits=1,
-    consequent_fours=1
-)
-
-#These weights are real weights of importance for every criteria. In parts of 1
-WEIGHTS = dict(
-    meets=3,
-    four_teams_total=3,
-    first_roles=0.2,
-    room_visits=0.1,
-    consequent_fours=0.2
-)
-
-MAX_ITER = 10000
-DO_SLEEP_REARRANGEMENT = False
-REARRANGEMENT_ENTROPY_INCREASE = 1 #... this many random swaps
-
-GENERATE_DATASET_MODE = False
+from src.params import (CALIBRATION_COEFFICIENTS, WEIGHTS, MAX_ITER,
+                        DO_SLEEP_REARRANGEMENT, REARRANGEMENT_ENTROPY_INCREASE)
 
 class Bracket:
     def __init__(self, _teams, _fights):
@@ -194,7 +167,7 @@ class FuMetric:
         print('Room visits = ', self.room_visits_coef * CALIBRATION_COEFFICIENTS['room_visits'])
         print('Consequent Four-Team fights = ', self.consequent_fours_coef * CALIBRATION_COEFFICIENTS['consequent_fours'])
         print()
-        print('Weights are ', WEIGHTS)
+        print('Weights are ', dict(WEIGHTS))
         print()        
         print('Fu =', self.fu)
         print()
@@ -224,63 +197,7 @@ def get_optimized_bracket(t, f, seed=None):
     """One optimization attempt; returns a Bracket.
 
     `seed` makes the attempt reproducible."""
-    if GENERATE_DATASET_MODE:
-        return _get_optimized_bracket_legacy(t, f)
-
     if seed is None:
         seed = random.randrange(2 ** 31)
     fus, brs, room_start, room_size = get_optimized_brackets(t, f, [seed])
     return to_bracket(t, f, to_list(brs[0], room_start, room_size), fus[0])
-
-
-def _get_optimized_bracket_legacy(t, f):
-    """Original pure-Python loop; kept for GENERATE_DATASET_MODE (dumps every step)."""
-    teams_number = t #int(input('Teams:\n'))
-    fights_number = f #int(input('Fights:\n'))
-
-    initial_bracket = Bracket(teams_number, fights_number)
-    initial_bracket.from_list(generate_bracket_list(teams_number, fights_number))
-    initial_bracket.find_fu()
-
-    old_bracket = deepcopy(initial_bracket)
-    best_bracket = deepcopy(initial_bracket)
-    iter_counter = 0
-    dumper = Dumper()
-
-    while True:
-        iter_counter += 1
-        new_bracket = Bracket(teams_number, fights_number)
-
-        #TODO: add swap code to random_swap, go neural after MAX_ITER is exceeded
-
-        new_bracket.from_list(random_swap(old_bracket.as_list))
-
-        new_bracket.find_fu()
-
-        #with open('log.txt', 'a') as loh:
-        #    loh.write(str(new_bracket.fu)+'\n')
-
-        if new_bracket.fu < old_bracket.fu:
-            dumper.write_x(old_bracket.as_list)
-            dumper.write_y(new_bracket.as_list)
-            old_bracket = deepcopy(new_bracket)
-            if old_bracket.fu < best_bracket.fu:
-                best_bracket = deepcopy(old_bracket)
-
-            if DO_SLEEP_REARRANGEMENT:
-                # random swaps accepted unconditionally, then the real Fu
-                for _ in range(REARRANGEMENT_ENTROPY_INCREASE):
-                    old_bracket.from_list(random_swap(old_bracket.as_list))
-                old_bracket.find_fu()
-            iter_counter = 0
-
-        if iter_counter > MAX_ITER:
-            break
-
-    #print('\nFinal bracket:')
-    final_bracket = deepcopy(best_bracket)
-    dumper.dump_pkl()
-    return final_bracket
-
-if __name__ == '__main__':
-    ...

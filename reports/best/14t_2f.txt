@@ -1,0 +1,66 @@
+T = 14, F = 2
+Fu = 8.554 (best of 200000 genetic attempts, seed 1466906678; best 5 Fu: [8.554, 8.554, 8.554, 8.554, 8.554]; median Fu: 8.554)
+bracket = [[[4, 7, 9, 12], [3, 5, 14, 1], [2, 10, 13], [8, 11, 6]], [[6, 4, 1, 2], [7, 13, 8, 14], [5, 9, 11], [10, 12, 3]]]
+
+Bracket for 14 teams and 2 fights
+You will need 4 rooms and 2 four-team fights will happen
+Teams participating: ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J', 'K', 'L', 'M', 'N']
+	Room 1	|	Room 2	|	Room 3	|	Room 4	|
+FIGHT 1:
+	 4 7 9 12 	|	 3 5 14 1 	|	 2 10 13 	|	 8 11 6 	|
+FIGHT 2:
+	 6 4 1 2 	|	 7 13 8 14 	|	 5 9 11 	|	 10 12 3 	|
+Fu =  8.554
+
+FU METRIC RESULTS
+Meets matrix
+[[0 1 1 1 1 1 0 0 0 0 0 0 0 1]
+ [1 0 0 1 0 1 0 0 0 1 0 0 1 0]
+ [1 0 0 0 1 0 0 0 0 1 0 1 0 1]
+ [1 1 0 0 0 1 1 0 1 0 0 1 0 0]
+ [1 0 1 0 0 0 0 0 1 0 1 0 0 1]
+ [1 1 0 1 0 0 0 1 0 0 1 0 0 0]
+ [0 0 0 1 0 0 0 1 1 0 0 1 1 1]
+ [0 0 0 0 0 1 1 0 0 0 1 0 1 1]
+ [0 0 0 1 1 0 1 0 0 0 1 1 0 0]
+ [0 1 1 0 0 0 0 0 0 0 0 1 1 0]
+ [0 0 0 0 1 1 0 1 1 0 0 0 0 0]
+ [0 0 1 1 0 0 1 0 1 1 0 0 0 0]
+ [0 1 0 0 0 0 1 1 0 1 0 0 0 1]
+ [1 0 1 0 1 0 1 1 0 0 0 0 1 0]]
+
+Team           |  A B C D E F G H I J K L M N
+4-Team Fights  |  2 1 1 2 1 1 2 1 1 0 0 1 1 2
+First reporter |  0 1 1 1 1 1 1 1 0 1 0 0 0 0
+First opponent |  0 0 0 1 1 0 1 0 1 1 1 1 1 0
+First reviewer |  1 0 1 0 0 1 0 1 1 0 1 0 1 1
+First observer |  1 1 0 0 0 0 0 0 0 0 0 1 0 1
+Room 1         |  1 1 0 2 0 1 1 0 1 0 0 1 0 0
+Room 2         |  1 0 1 0 1 0 1 1 0 0 0 0 1 2
+Room 3         |  0 1 0 0 1 0 0 0 1 1 1 0 1 0
+Room 4         |  0 0 1 0 0 1 0 1 0 1 1 1 0 0
+Consequent 4TF |  1 0 0 1 0 0 1 0 0 0 0 0 0 1
+
+Uncalibrated coefficients:
+Meets =  0.0
+Four-Team fights =  0.559
+First roles =  14
+Room visits =  16
+Consequent Four-Team fights =  4
+
+Calibrated coefficients:
+Meets =  0.0
+Four-Team fights =  1.118
+First roles =  14
+Room visits =  16
+Consequent Four-Team fights =  4
+
+Weights are  {'meets': 3, 'four_teams_total': 3, 'first_roles': 0.2, 'room_visits': 0.1, 'consequent_fours': 0.2}
+
+Fu = 8.554
+
+(coefficients are calibrated such way that a perfect bracket has Fu = 0 and a bracket with one basic disturbance with WEIGHT = 1 has Fu = 1)
+
+Clusters: found 4 clusters: 1, 7, 10, 11 (4 teams); 2, 3, 8, 9 (4 teams); 4, 5, 13 (3 teams); 6, 12, 14 (3 teams)
+================================================================================
+

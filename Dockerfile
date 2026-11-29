@@ -1,9 +1,9 @@
-# Full genetic run (run_all.py) in a container.
-# Usage: docker compose up --build -d   (results appear in ./results)
+# Full genetic run (tools/generate.py) in a container.
+# Usage: docker compose up --build -d   (reports appear in ./results)
 FROM python:3.14-slim
 
-# versions the optimizer was developed and tested with
-RUN pip install --no-cache-dir numpy==2.5.5 numba==0.68.1
+COPY requirements.txt /tmp/requirements.txt
+RUN pip install --no-cache-dir -r /tmp/requirements.txt
 
 # numba's compile cache must be writable for the non-root user
 ENV PYTHONUNBUFFERED=1 \
@@ -11,8 +11,7 @@ ENV PYTHONUNBUFFERED=1 \
     NUMBA_CACHE_DIR=/tmp/numba_cache
 
 WORKDIR /app
-COPY run_all.py ./
 COPY src/ src/
-COPY utils/__init__.py utils/check_clusters.py utils/check_fu.py utils/
+COPY tools/ tools/
 
-ENTRYPOINT ["python", "run_all.py", "--out-dir", "/results"]
+ENTRYPOINT ["python", "tools/generate.py", "--out-dir", "/results"]

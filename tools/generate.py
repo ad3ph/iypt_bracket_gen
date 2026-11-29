@@ -1,32 +1,38 @@
-"""Genetic optimization for every team count and fight count.
+#!/usr/bin/env python3
+"""Generate brackets with the genetic optimizer (parallel numba, src/fast_opt.py).
 
-For every F in --fights and T in --teams, runs --attempts optimization attempts
-(parallel threads, see src/fast_opt.py) and writes the best bracket in the same
-format as utils/output_* : the bracket as a list, the table-like bracket, the
-full Fu report and the check_clusters.py result.
+For every F in --fights and T in --teams runs --attempts optimization attempts
+and writes the best bracket as a report pair <out-dir>/<T>t_<F>f.{json,txt}
+(see src/report.py). Multiples of 3 are skipped unless --keep-3k is given
+(tools/shifts.py finds exact brackets for them).
 
-One file per fight count: <out-dir>/output_genetic_<T_min>--<T_max>_<F>f.txt,
-written entry by entry (completed entries survive an interrupted run).
+Reports are written one by one; pairs already present in --out-dir are skipped,
+so an interrupted run is resumed by rerunning the same command (--overwrite
+recomputes them).
 
-Usage:
-    .venv/bin/python run_all.py                      # T = 6..59, F = 2..5
-    .venv/bin/python run_all.py --teams 15 20 --fights 4 5 --attempts 1000
+Examples:
+    python tools/generate.py                                    # T = 6..59, F = 2..5
+    python tools/generate.py --teams 20 --fights 5 --attempts 1000
+    python tools/generate.py --teams 15 30 --fights 4 5 --out-dir reports/try1 --seed 1
 """
 import argparse
-import contextlib
-import io
 import os
 import random
 import sys
 import time
+from datetime import datetime
 from pathlib import Path
 
-import numba
-import numpy as np
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
 
-from src.fast_opt import to_list
-from src.run import get_optimized_brackets, to_bracket
-from utils.check_clusters import check_bracket
+import numba  # noqa: E402
+import numpy as np  # noqa: E402
+
+from src.fast_opt import to_list  # noqa: E402
+from src.params import DO_SLEEP_REARRANGEMENT, MAX_ITER, REARRANGEMENT_ENTROPY_INCREASE  # noqa: E402
+from src.report import make_report, save_report  # noqa: E402
+from src.run import get_optimized_brackets, to_bracket  # noqa: E402
 
 CHUNK = 4096  # attempts per parallel batch
 
@@ -48,69 +54,62 @@ def best_bracket(T, F, attempts, base_seed, nbest):
     return best, all_fu
 
 
-def entry_text(T, F, attempts, seed, best, all_fu):
-    """One result entry, same layout as utils/output_*."""
-    br = best[0]
-    out = io.StringIO()
-    out.write(f"T = {T}, F = {F}\n")
-    out.write(f"Fu = {br.fu} (best of {attempts} genetic attempts, seed {seed}; "
-              f"best {len(best)} Fu: {[float(b.fu) for b in best]}; "
-              f"median Fu: {float(np.median(all_fu))})\n")
-    out.write(f"bracket = {br.as_list}\n\n")
+def genetic_report(T, F, attempts, seed, best, all_fu):
+    provenance = dict(attempts=attempts, seed=seed,
+                      best_fu=[float(b.fu) for b in best],
+                      median_fu=float(np.median(all_fu)),
+                      max_iter=MAX_ITER,
+                      n_kicks=REARRANGEMENT_ENTROPY_INCREASE if DO_SLEEP_REARRANGEMENT else 0)
+    return make_report(best[0].as_list, "genetic", provenance, T, F, expected_fu=best[0].fu)
 
-    # table-like bracket + full Fu report, without numpy's "..." summarizing
-    with contextlib.redirect_stdout(out), \
-            np.printoptions(threshold=sys.maxsize, linewidth=sys.maxsize):
-        br.print()
-        print()
-        br.show_fu_results()
-    out.write("\n")
 
-    # teams that never play each other (check_clusters.py)
-    clusters = check_bracket(br.as_list, F, T)
-    cl_report = [", ".join(str(t) for t in x) + f" ({len(x)} teams)" for x in clusters]
-    out.write(f"Clusters: found {len(clusters)} clusters: {'; '.join(cl_report)}\n")
-    out.write("=" * 80 + "\n\n")
-    return out.getvalue()
+def inclusive_range(values):
+    if len(values) not in (1, 2):
+        raise SystemExit("--teams / --fights: give one value or MIN MAX")
+    return range(values[0], values[-1] + 1)
 
 
 def main(argv=None):
     par = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    par.add_argument('--teams', type=int, nargs=2, default=[6, 59], metavar=('MIN', 'MAX'),
-                     help='team counts, inclusive (default: 6 59)')
-    par.add_argument('--fights', type=int, nargs=2, default=[2, 5], metavar=('MIN', 'MAX'),
-                     help='fight counts, inclusive (default: 2 5)')
-    par.add_argument('--attempts', type=int, default=200000, help='attempts per (T, F) (default: 100000)')
+    par.add_argument('--teams', type=int, nargs='+', default=[6, 59], metavar='T',
+                     help='T or T_MIN T_MAX, inclusive (default: 6 59)')
+    par.add_argument('--fights', type=int, nargs='+', default=[2, 5], metavar='F',
+                     help='F or F_MIN F_MAX, inclusive (default: 2 5)')
+    par.add_argument('--keep-3k', action='store_true', help='also run T divisible by 3')
+    par.add_argument('--attempts', type=int, default=200000, help='attempts per (T, F) (default: 200000)')
     par.add_argument('--nbest', type=int, default=5, help='how many best Fu to list (default: 5)')
     par.add_argument('--workers', type=int, default=os.cpu_count(),
                      help='parallel threads (default: all CPU cores)')
     par.add_argument('--seed', type=int, default=None,
                      help='base seed for reproducible runs (default: random)')
-    par.add_argument('--out-dir', type=Path, default=Path(__file__).parent / 'utils',
-                     help='where to write the output files (default: utils/)')
+    par.add_argument('--out-dir', type=Path, default=None,
+                     help='where to write the reports (default: reports/genetic_<date>_<time>)')
+    par.add_argument('--overwrite', action='store_true', help='recompute reports already in --out-dir')
     args = par.parse_args(argv)
 
+    teams, fights = inclusive_range(args.teams), inclusive_range(args.fights)
+    out_dir = args.out_dir or ROOT / 'reports' / datetime.now().strftime('genetic_%Y%m%d_%H%M%S')
     numba.set_num_threads(min(args.workers, numba.config.NUMBA_NUM_THREADS))
     base_seed = args.seed if args.seed is not None else random.randrange(2 ** 31)
-    t_min, t_max = args.teams
-    f_min, f_max = args.fights
-    args.out_dir.mkdir(parents=True, exist_ok=True)
-    print(f"T = {t_min}..{t_max} (3k excluded), F = {f_min}..{f_max}, {args.attempts} attempts each, "
-          f"{numba.get_num_threads()} threads, base seed {base_seed}")
+    todo = [(T, F) for F in fights for T in teams if args.keep_3k or T % 3]
+    print(f"T = {teams.start}..{teams.stop - 1}{'' if args.keep_3k else ' (3k skipped)'}, "
+          f"F = {fights.start}..{fights.stop - 1}, {args.attempts} attempts each, "
+          f"{numba.get_num_threads()} threads, base seed {base_seed} -> {out_dir}")
+    if not todo:
+        print("nothing to do (multiples of 3 are skipped, pass --keep-3k)")
 
     paths = []
-    for F in range(f_min, f_max + 1):
-        path = args.out_dir / f"output_genetic_{t_min}--{t_max}_{F}f.txt"
-        paths.append(path)
-        with open(path, 'w') as out:
-            for T in range(t_min, t_max + 1):
-                if T % 3 == 0: continue
-                start = time.time()
-                best, all_fu = best_bracket(T, F, args.attempts, base_seed, args.nbest)
-                out.write(entry_text(T, F, args.attempts, base_seed, best, all_fu))
-                out.flush()
-                print(f"F = {F}, T = {T}: Fu = {best[0].fu}  ({time.time() - start:.1f} s)", flush=True)
-    print("Results saved to", *paths, sep="\n  ")
+    for T, F in todo:
+        path = Path(out_dir) / f"{T}t_{F}f.json"
+        if path.exists() and not args.overwrite:
+            print(f"F = {F}, T = {T}: {path} exists, skipped")
+            paths.append(path)
+            continue
+        start = time.time()
+        best, all_fu = best_bracket(T, F, args.attempts, base_seed, args.nbest)
+        paths.append(save_report(genetic_report(T, F, args.attempts, base_seed, best, all_fu), out_dir))
+        print(f"F = {F}, T = {T}: Fu = {best[0].fu}  ({time.time() - start:.1f} s)", flush=True)
+    print(f"{len(paths)} reports in {out_dir}")
     return paths
 
 

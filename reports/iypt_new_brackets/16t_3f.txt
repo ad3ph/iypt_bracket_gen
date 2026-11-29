@@ -1,0 +1,71 @@
+T = 16, F = 3
+Fu = 8.962 (best of 500 genetic attempts, seed unknown; best 5 Fu: [8.962, 8.962, 8.962, 9.162, 9.162]; median Fu: 11.57)
+bracket = [[[9, 2, 5, 11], [15, 8, 14], [7, 4, 3], [12, 1, 13], [16, 6, 10]], [[1, 16, 8, 7], [11, 13, 15], [4, 5, 6], [10, 12, 2], [3, 14, 9]], [[14, 10, 4, 13], [6, 9, 1], [2, 15, 16], [8, 3, 5], [11, 7, 12]]]
+
+Bracket for 16 teams and 3 fights
+You will need 5 rooms and 1 four-team fights will happen
+Teams participating: ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J', 'K', 'L', 'M', 'N', 'O', 'P']
+	Room 1	|	Room 2	|	Room 3	|	Room 4	|	Room 5	|
+FIGHT 1:
+	 9 2 5 11 	|	 15 8 14 	|	 7 4 3 	|	 12 1 13 	|	 16 6 10 	|
+FIGHT 2:
+	 1 16 8 7 	|	 11 13 15 	|	 4 5 6 	|	 10 12 2 	|	 3 14 9 	|
+FIGHT 3:
+	 14 10 4 13 	|	 6 9 1 	|	 2 15 16 	|	 8 3 5 	|	 11 7 12 	|
+Fu =  8.962
+
+FU METRIC RESULTS
+Meets matrix
+[[0 0 0 0 0 1 1 1 1 0 0 1 1 0 0 1]
+ [0 0 0 0 1 0 0 0 1 1 1 1 0 0 1 1]
+ [0 0 0 1 1 0 1 1 1 0 0 0 0 1 0 0]
+ [0 0 1 0 1 1 1 0 0 1 0 0 1 1 0 0]
+ [0 1 1 1 0 1 0 1 1 0 1 0 0 0 0 0]
+ [1 0 0 1 1 0 0 0 1 1 0 0 0 0 0 1]
+ [1 0 1 1 0 0 0 1 0 0 1 1 0 0 0 1]
+ [1 0 1 0 1 0 1 0 0 0 0 0 0 1 1 1]
+ [1 1 1 0 1 1 0 0 0 0 1 0 0 1 0 0]
+ [0 1 0 1 0 1 0 0 0 0 0 1 1 1 0 1]
+ [0 1 0 0 1 0 1 0 1 0 0 1 1 0 1 0]
+ [1 1 0 0 0 0 1 0 0 1 1 0 1 0 0 0]
+ [1 0 0 1 0 0 0 0 0 1 1 1 0 1 1 0]
+ [0 0 1 1 0 0 0 1 1 1 0 0 1 0 1 0]
+ [0 1 0 0 0 0 0 1 0 0 1 0 1 1 0 1]
+ [1 1 0 0 0 1 1 1 0 1 0 0 0 0 1 0]]
+
+Team           |  A B C D E F G H I J K L M N O P
+4-Team Fights  |  1 1 0 1 1 0 1 1 1 1 1 0 1 1 0 1
+First reporter |  1 1 1 1 0 1 1 1 1 1 2 1 0 1 1 1
+First opponent |  1 1 1 1 1 1 1 1 1 1 0 1 1 1 1 1
+First reviewer |  1 1 1 1 2 1 0 1 1 1 0 1 1 1 1 1
+First observer |  0 0 0 0 0 0 1 0 0 0 1 0 1 0 0 0
+Room 1         |  1 1 0 1 1 0 1 1 1 1 1 0 1 1 0 1
+Room 2         |  1 0 0 0 0 1 0 1 1 0 1 0 1 1 2 0
+Room 3         |  0 1 1 2 1 1 1 0 0 0 0 0 0 0 1 1
+Room 4         |  1 1 1 0 1 0 0 1 0 1 0 2 1 0 0 0
+Room 5         |  0 0 1 0 0 1 1 0 1 1 1 1 0 1 0 1
+Consequent 4TF |  0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+
+Uncalibrated coefficients:
+Meets =  0.0
+Four-Team fights =  0.577
+First roles =  18
+Room visits =  19
+Consequent Four-Team fights =  0
+
+Calibrated coefficients:
+Meets =  0.0
+Four-Team fights =  1.154
+First roles =  18
+Room visits =  19
+Consequent Four-Team fights =  0
+
+Weights are  {'meets': 3, 'four_teams_total': 3, 'first_roles': 0.2, 'room_visits': 0.1, 'consequent_fours': 0.2}
+
+Fu = 8.962
+
+(coefficients are calibrated such way that a perfect bracket has Fu = 0 and a bracket with one basic disturbance with WEIGHT = 1 has Fu = 1)
+
+Clusters: found 5 clusters: 1, 2, 3 (3 teams); 4, 8, 9, 12 (4 teams); 5, 7, 10, 15 (4 teams); 6, 11, 14 (3 teams); 13, 16 (2 teams)
+================================================================================
+

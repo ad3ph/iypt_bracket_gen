@@ -1,7 +1,59 @@
 # iypt_bracket_gen
 Bracket generator for IYPT. Intellectual Genetic Optimization Algorithm
 
-❗ The how-to-use instructions is not yet written. Pray to god or ask @ad3ph
+## Quick start
+```bash
+python3 -m venv .venv && .venv/bin/pip install -r requirements.txt   # Python 3.14
+.venv/bin/python tools/generate.py --teams 20 --fights 5 --attempts 1000 --out-dir reports/try
+.venv/bin/python tools/check.py reports/try/20t_5f.json
+```
+
+## Tools
+Every tool is a plain script in `tools/`, run from the repo root as
+`.venv/bin/python tools/<name>.py ...`; `--help` shows all options and examples.
+
+| tool | what it does | example |
+|---|---|---|
+| `generate.py` | genetic optimizer, best bracket for every (T, F); skips 3k unless `--keep-3k`; resumable | `tools/generate.py --teams 6 59 --fights 2 5 --out-dir reports/run1` |
+| `shifts.py` | exact search over "shift" brackets, T divisible by 3 | `tools/shifts.py --teams 15 42 --fights 5` |
+| `check.py` | evaluate brackets, print the Fu report, verify stored values (exit 1 on mismatch) | `tools/check.py reports/best --short` |
+| `convert.py` | old outputs / bare bracket json → reports | `tools/convert.py compare_outputs/final_*.txt --out-dir reports/final` |
+| `merge.py` | best (lowest Fu) report for every (T, F) out of several dirs | `tools/merge.py reports/final reports/shifts_yunosov --out-dir reports/best` |
+| `table.py` | reports → CSV (Fu + calibrated coefficients per row); `--vs DIR` adds the same-(T, F) report of DIR, e.g. history vs generated | `tools/table.py reports/iypt_history --vs reports/best -o history_vs_best.csv` |
+| `compare.py` | per (T, F): same Fu? same bracket up to renaming of teams (and rooms)? | `tools/compare.py reports/genetic_local reports/genetic_serge` |
+
+Tests: `.venv/bin/python -m unittest -v`. Docker (full `generate.py` run on a server):
+`docker compose up --build -d`, reports appear in `./results`.
+
+## Brackets report
+One file pair per (T, F) in a report directory: `<T>t_<F>f.json` (machine-readable,
+the source of truth) and `<T>t_<F>f.txt` (rendered from it; the same layout as the old
+`output_genetic_*.txt` entries, so concatenated .txt files are the old format).
+The json holds `T, F, rooms, fu, bracket, method` (`genetic` / `shifts` / `imported`),
+`provenance` (attempts, seed, best Fu, median Fu, shifts, source, ...), `fu_params`,
+`coefficients`, `calibrated`, `per_team` statistics, `clusters` and `meets_matrix`;
+see the docstring of [src/report.py](src/report.py) for every field.
+Everything derived from the bracket is recomputed and checked whenever a report is loaded.
+
+`reports/` holds the existing results converted to this format (originals are untouched):
+
+| dir | from |
+|---|---|
+| `best` | `merge.py final shifts_yunosov`: best known bracket for every (T, F) |
+| `final` | `compare_outputs/final_*.txt` |
+| `genetic_local`, `genetic_serge` | `compare_outputs/{local,serge}/` |
+| `genetic_utils` | `utils/output_genetic_*.txt` |
+| `shifts_yunosov` | `utils/5f_*_yunosov_shifts.txt` |
+| `iypt_new_brackets` | `brackets_history/iypt_new_brackets/results_*.txt` (old `main.py` runs) |
+| `iypt_history` | `brackets_history/iypt_brackets_all_years/` (real IYPT brackets; 1988, 1989, 1991, 2020 cannot be evaluated) |
+
+## Fu parameters
+The calibration coefficients and weights are defined **only** in [src/params.py](src/params.py).
+They are frozen and fingerprinted: editing them without updating `FU_PARAMS_ID` makes every
+tool fail at start, and every report stores the fingerprint, so `check.py` rejects reports
+computed with other parameters.
+
+`legacy/` keeps superseded scripts (old `main.py`, pure-Python generator and swap); they are not maintained.
 
 # Definitions
 A bracket is a table of teams participating in each room and in each physics fight.
@@ -58,29 +110,8 @@ The cycle repeats until Y permutations are attempted without changing Fu.
 _Parameters and recommended values: <...>_
 
 ### Sleep-like rearrangement
-:triangular_flag_on_post: **Status**: in use
+:triangular_flag_on_post: **Status**: implemented, off by default (`DO_SLEEP_REARRANGEMENT` in src/params.py)
 
 Every Z repetitions of previous algorithm's cycle, T random permutations are additionally performed. This increases the probability of finding the global minimum of Fu, but increases the execution time.
-
-_Parameters and recommended values: <...>_
-
-## Teacher-trained neural network
-:triangular_flag_on_post: **Status**: not supported
-
-Training a neural network, convolutional or dense, on "before-after" dumps made in genetic optimizer work.
-<...>
-
-_Parameters and recommended values: <...>_
-
-## Dense NN reinforcement learning using REINFORCE algorithm (without training data)
-:triangular_flag_on_post: **Status**: in development
-
-The [OpenAI/Farama Gymnasium API](https://github.com/Farama-Foundation/Gymnasium.git) is used.
-### Observations space
-<...>
-### Actions space
-<...>
-### NN architecture
-<...>
 
 _Parameters and recommended values: <...>_

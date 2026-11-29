@@ -1,6 +1,6 @@
-# docker compose up --build -d     -> full run, container exits when done
+# docker compose up --build -d     -> full run (tools/generate.py), container exits when done
 # docker compose logs -f           -> progress
-# Results: ./results/output_genetic_*.txt (+ ./results/run.log)
+# Results: ./results/<T>t_<F>f.{json,txt} (+ ./results/run.log); rerun the same command to resume
 services:
   run_all:
     build: .
@@ -11,7 +11,7 @@ services:
       - ./results:/results
     # progress log is also kept in ./results/run.log
     entrypoint: ["bash", "-o", "pipefail", "-c",
-                 "python run_all.py --out-dir /results \"$$@\" 2>&1 | tee -a /results/run.log", "--"]
-    # run_all.py arguments; add e.g. "--teams", "6", "59", "--fights", "2", "5", "--seed", "1", "--workers", "32"
+                 "python tools/generate.py --out-dir /results \"$$@\" 2>&1 | tee -a /results/run.log", "--"]
+    # tools/generate.py arguments; add e.g. "--teams", "6", "59", "--fights", "2", "5", "--seed", "1", "--workers", "32"
     command: []
     restart: "no"

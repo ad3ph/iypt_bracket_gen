@@ -1,10 +1,5 @@
 *
-!run_all.py
-ENV_PKG
-models
+!requirements.txt
 !src/
-!utils/__init__.py
-!utils/check_clusters.py
-!utils/check_fu.py
+!tools/
 **/__pycache__
-reinf.py

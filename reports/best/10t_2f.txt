@@ -1,0 +1,61 @@
+T = 10, F = 2
+Fu = 12.41 (best of 200000 genetic attempts, seed 1466906678; best 5 Fu: [12.41, 12.41, 12.41, 12.41, 12.41]; median Fu: 12.41)
+bracket = [[[5, 10, 2, 3], [6, 9, 7], [1, 4, 8]], [[2, 6, 10, 1], [8, 5, 9], [7, 3, 4]]]
+
+Bracket for 10 teams and 2 fights
+You will need 3 rooms and 1 four-team fights will happen
+Teams participating: ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J']
+	Room 1	|	Room 2	|	Room 3	|
+FIGHT 1:
+	 5 10 2 3 	|	 6 9 7 	|	 1 4 8 	|
+FIGHT 2:
+	 2 6 10 1 	|	 8 5 9 	|	 7 3 4 	|
+Fu =  12.41
+
+FU METRIC RESULTS
+Meets matrix
+[[0 1 0 1 0 1 0 1 0 1]
+ [1 0 1 0 1 1 0 0 0 2]
+ [0 1 0 1 1 0 1 0 0 1]
+ [1 0 1 0 0 0 1 1 0 0]
+ [0 1 1 0 0 0 0 1 1 1]
+ [1 1 0 0 0 0 1 0 1 1]
+ [0 0 1 1 0 1 0 0 1 0]
+ [1 0 0 1 1 0 0 0 1 0]
+ [0 0 0 0 1 1 1 1 0 0]
+ [1 2 1 0 1 1 0 0 0 0]]
+
+Team           |  A B C D E F G H I J
+4-Team Fights  |  1 2 1 0 1 1 0 0 0 2
+First reporter |  1 1 0 0 1 1 1 1 0 0
+First opponent |  0 0 1 1 1 1 0 0 1 1
+First reviewer |  0 1 0 1 0 0 1 1 1 1
+First observer |  1 0 1 0 0 0 0 0 0 0
+Room 1         |  1 2 1 0 1 1 0 0 0 2
+Room 2         |  0 0 0 0 1 1 1 1 2 0
+Room 3         |  1 0 1 2 0 0 1 1 0 0
+Consequent 4TF |  0 1 0 0 0 0 0 0 0 1
+
+Uncalibrated coefficients:
+Meets =  2.0
+Four-Team fights =  0.935
+First roles =  10
+Room visits =  14
+Consequent Four-Team fights =  2
+
+Calibrated coefficients:
+Meets =  1.0
+Four-Team fights =  1.87
+First roles =  10
+Room visits =  14
+Consequent Four-Team fights =  2
+
+Weights are  {'meets': 3, 'four_teams_total': 3, 'first_roles': 0.2, 'room_visits': 0.1, 'consequent_fours': 0.2}
+
+Fu = 12.41
+
+(coefficients are calibrated such way that a perfect bracket has Fu = 0 and a bracket with one basic disturbance with WEIGHT = 1 has Fu = 1)
+
+Clusters: found 4 clusters: 1, 3, 9 (3 teams); 2, 4 (2 teams); 5, 6 (2 teams); 7, 8, 10 (3 teams)
+================================================================================
+

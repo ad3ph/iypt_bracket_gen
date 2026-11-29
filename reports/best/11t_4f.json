@@ -1,0 +1,64 @@
+{
+  "format": "iypt-bracket-report/1",
+  "T": 11,
+  "F": 4,
+  "rooms": 3,
+  "fu": 33.052,
+  "bracket": [
+    [[7, 3, 2, 6], [11, 4, 8, 10], [1, 5, 9]],
+    [[10, 6, 3, 1], [4, 9, 2, 8], [5, 11, 7]],
+    [[3, 11, 6, 9], [8, 1, 4, 7], [2, 10, 5]],
+    [[9, 7, 10, 4], [6, 8, 5, 3], [11, 2, 1]]
+  ],
+  "method": "genetic",
+  "provenance": {
+    "source": "compare_outputs/final_6--59_4f.txt",
+    "attempts": 200000,
+    "seed": 1466906678,
+    "best_fu": [33.052, 33.052, 33.052, 33.052, 33.052],
+    "median_fu": 33.452,
+    "merged_from": "reports/final"
+  },
+  "fu_params": {
+    "id": "fu-v1-728fd7286828",
+    "calibration": {"meets": 0.5, "four_teams_total": 2, "first_roles": 1, "room_visits": 1, "consequent_fours": 1},
+    "weights": {"meets": 3, "four_teams_total": 3, "first_roles": 0.2, "room_visits": 0.1, "consequent_fours": 0.2}
+  },
+  "coefficients": {
+    "meets": 16.0,
+    "four_teams_total": 0.342,
+    "first_roles": 6,
+    "room_visits": 22,
+    "consequent_fours": 18
+  },
+  "calibrated": {
+    "meets": 8.0,
+    "four_teams_total": 0.684,
+    "first_roles": 6,
+    "room_visits": 22,
+    "consequent_fours": 18
+  },
+  "per_team": {
+    "four_team_fights": [2, 2, 4, 4, 1, 4, 3, 4, 3, 3, 2],
+    "first_reporter": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2],
+    "first_opponent": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2],
+    "first_reviewer": [1, 2, 1, 1, 2, 1, 1, 1, 1, 1, 0],
+    "first_observer": [1, 0, 1, 1, 0, 1, 1, 1, 1, 1, 0],
+    "consequent_fours": [1, 1, 3, 3, 0, 3, 1, 3, 2, 1, 0],
+    "room_visits": [[1, 1, 3, 1, 0, 3, 2, 0, 2, 2, 1], [1, 1, 1, 3, 1, 1, 1, 4, 1, 1, 1], [2, 2, 0, 0, 3, 0, 1, 0, 1, 1, 2]]
+  },
+  "clusters": [[3, 4]],
+  "meets_matrix": [
+    [0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
+    [1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1],
+    [1, 1, 0, 0, 1, 4, 1, 1, 1, 1, 1],
+    [1, 1, 0, 0, 0, 0, 2, 3, 2, 2, 1],
+    [1, 1, 1, 0, 0, 1, 1, 1, 1, 1, 1],
+    [1, 1, 4, 0, 1, 0, 1, 1, 1, 1, 1],
+    [1, 1, 1, 2, 1, 1, 0, 1, 1, 1, 1],
+    [1, 1, 1, 3, 1, 1, 1, 0, 1, 1, 1],
+    [1, 1, 1, 2, 1, 1, 1, 1, 0, 1, 1],
+    [1, 1, 1, 2, 1, 1, 1, 1, 1, 0, 1],
+    [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0]
+  ]
+}

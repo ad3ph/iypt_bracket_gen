@@ -1,0 +1,62 @@
+{
+  "format": "iypt-bracket-report/1",
+  "T": 10,
+  "F": 5,
+  "rooms": 3,
+  "fu": 52.922,
+  "bracket": [
+    [[4, 10, 9, 2], [5, 3, 7], [1, 6, 8]],
+    [[7, 4, 5, 6], [3, 1, 2], [9, 8, 10]],
+    [[3, 6, 10, 9], [8, 5, 4], [2, 7, 1]],
+    [[4, 8, 3, 1], [5, 2, 6], [10, 9, 7]],
+    [[9, 10, 1, 5], [8, 7, 2], [6, 3, 4]]
+  ],
+  "method": "genetic",
+  "provenance": {
+    "source": "brackets_history/iypt_new_brackets/results_10t_5f.txt",
+    "attempts": 500,
+    "best_fu": [52.922, 53.122, 53.322, 53.322, 53.382],
+    "median_fu": 56.608999999999995
+  },
+  "fu_params": {
+    "id": "fu-v1-728fd7286828",
+    "calibration": {"meets": 0.5, "four_teams_total": 2, "first_roles": 1, "room_visits": 1, "consequent_fours": 1},
+    "weights": {"meets": 3, "four_teams_total": 3, "first_roles": 0.2, "room_visits": 0.1, "consequent_fours": 0.2}
+  },
+  "coefficients": {
+    "meets": 30.0,
+    "four_teams_total": 0.387,
+    "first_roles": 15,
+    "room_visits": 18,
+    "consequent_fours": 4
+  },
+  "calibrated": {
+    "meets": 15.0,
+    "four_teams_total": 0.774,
+    "first_roles": 15,
+    "room_visits": 18,
+    "consequent_fours": 4
+  },
+  "per_team": {
+    "four_team_fights": [2, 1, 2, 3, 2, 2, 1, 1, 3, 3],
+    "first_reporter": [1, 1, 2, 2, 2, 1, 1, 2, 2, 1],
+    "first_opponent": [1, 1, 2, 1, 1, 2, 2, 2, 1, 2],
+    "first_reviewer": [2, 2, 1, 2, 1, 1, 2, 1, 1, 2],
+    "first_observer": [1, 1, 0, 0, 1, 1, 0, 0, 1, 0],
+    "consequent_fours": [1, 0, 1, 1, 0, 1, 0, 0, 0, 0],
+    "room_visits": [[2, 1, 2, 3, 2, 2, 1, 1, 3, 3], [1, 3, 2, 1, 3, 1, 2, 2, 0, 0], [2, 1, 1, 1, 0, 2, 2, 2, 2, 2]]
+  },
+  "clusters": [],
+  "meets_matrix": [
+    [0, 2, 2, 1, 1, 1, 1, 2, 1, 1],
+    [2, 0, 1, 1, 1, 1, 2, 1, 1, 1],
+    [2, 1, 0, 2, 1, 2, 1, 1, 1, 1],
+    [1, 1, 2, 0, 2, 2, 1, 2, 1, 1],
+    [1, 1, 1, 2, 0, 2, 2, 1, 1, 1],
+    [1, 1, 2, 2, 2, 0, 1, 1, 1, 1],
+    [1, 2, 1, 1, 2, 1, 0, 1, 1, 1],
+    [2, 1, 1, 2, 1, 1, 1, 0, 1, 1],
+    [1, 1, 1, 1, 1, 1, 1, 1, 0, 5],
+    [1, 1, 1, 1, 1, 1, 1, 1, 5, 0]
+  ]
+}

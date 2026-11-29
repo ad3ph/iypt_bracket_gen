@@ -1,31 +1,41 @@
-"""Quick checks of run_all.py on small ranges (few attempts, temporary folder).
+"""Quick checks of the tools on small inputs (few attempts, temporary folders).
 
 Run from the repository root:
-    .venv/bin/python -m unittest tests.test_run_all -v
+    .venv/bin/python -m unittest -v
 """
-import ast
 import contextlib
+import csv
 import io
-import re
+import json
+import sys
 import tempfile
 import unittest
 from pathlib import Path
 
-from run_all import main
-from src.run import Bracket
-from utils.check_clusters import check_bracket
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / 'tools'))
+
+import check  # noqa: E402
+import compare  # noqa: E402
+import convert  # noqa: E402
+import generate  # noqa: E402
+import merge  # noqa: E402
+import shifts  # noqa: E402
+import table  # noqa: E402
+from src import params  # noqa: E402
+from src.report import FORMAT, load_dir, make_report, parse_legacy_txt, render_txt  # noqa: E402
 
 
-def run(tmp, *args):
-    with contextlib.redirect_stdout(io.StringIO()):
-        return main(['--out-dir', str(tmp), '--attempts', '20', '--seed', '1', *args])
+def quiet(fn, *args):
+    with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
+        return fn(list(args))
 
 
-def entries(path):
-    return [e for e in path.read_text().split("=" * 80 + "\n\n") if e.strip()]
+def gen(out, *args):
+    return quiet(generate.main, '--out-dir', str(out), '--attempts', '20', '--seed', '1', *args)
 
 
-class RunAllTest(unittest.TestCase):
+class ToolsTest(unittest.TestCase):
     def setUp(self):
         self._tmp = tempfile.TemporaryDirectory()
         self.tmp = Path(self._tmp.name)
@@ -33,41 +43,109 @@ class RunAllTest(unittest.TestCase):
     def tearDown(self):
         self._tmp.cleanup()
 
-    def test_files_and_entries(self):
-        paths = run(self.tmp, '--teams', '6', '9', '--fights', '2', '3')
-        self.assertEqual([p.name for p in paths],
-                         ['output_genetic_6--9_2f.txt', 'output_genetic_6--9_3f.txt'])
-        for F, path in zip((2, 3), paths):
-            es = entries(path)
-            self.assertEqual(len(es), 4)  # T = 6, 7, 8, 9
-            for T, e in zip(range(6, 10), es):
-                self.assertTrue(e.startswith(f"T = {T}, F = {F}\n"))
-                for part in ("Bracket for", "FU METRIC RESULTS", "Meets matrix",
-                             "Consequent 4TF", "Calibrated coefficients:", "Clusters: found"):
-                    self.assertIn(part, e)
+    def test_params_fingerprint(self):
+        # the metric must never change silently: values and fingerprint are pinned here too
+        self.assertEqual(params.FU_PARAMS_ID, "fu-v1-728fd7286828")
+        self.assertEqual(params._fingerprint(), params.FU_PARAMS_ID)
+        with self.assertRaises(TypeError):
+            params.WEIGHTS['meets'] = 1
 
-                # the stored bracket is valid and its Fu / clusters are what the entry says
-                bracket = ast.literal_eval(re.search(r"^bracket = (.*)$", e, re.M).group(1))
-                self.assertEqual(len(bracket), F)
-                for fight in bracket:
-                    self.assertEqual(sorted(t for room in fight for t in room), list(range(1, T + 1)))
-                    self.assertEqual(len(fight), T // 3)
-                br = Bracket(T, F)
-                br.from_list(bracket)
-                br.find_fu()
-                fu = float(re.search(r"^Fu = ([\d.]+)", e, re.M).group(1))
-                self.assertEqual(float(br.fu), fu)
-                n_clusters = int(re.search(r"Clusters: found (\d+) clusters", e).group(1))
-                self.assertEqual(n_clusters, len(check_bracket(bracket, F, T)))
+    def test_generate_reports(self):
+        paths = gen(self.tmp, '--teams', '6', '9', '--fights', '2', '3')
+        self.assertEqual(sorted(p.name for p in paths),
+                         ['7t_2f.json', '7t_3f.json', '8t_2f.json', '8t_3f.json'])  # 6, 9 skipped
+        for rep in load_dir(self.tmp):  # load_dir recomputes and checks everything
+            T, F = rep['T'], rep['F']
+            self.assertEqual(rep['format'], FORMAT)
+            self.assertEqual(rep['method'], 'genetic')
+            self.assertEqual(rep['provenance']['seed'], 1)
+            self.assertEqual(rep['fu_params']['id'], params.FU_PARAMS_ID)
+            self.assertEqual(len(rep['bracket']), F)
+            for fight in rep['bracket']:
+                self.assertEqual(sorted(t for room in fight for t in room), list(range(1, T + 1)))
+                self.assertEqual(len(fight), T // 3)
+            txt = (self.tmp / f"{T}t_{F}f.txt").read_text()
+            self.assertEqual(txt, render_txt(rep))
+            for part in ("Bracket for", "FU METRIC RESULTS", "Meets matrix",
+                         "Consequent 4TF", "Calibrated coefficients:", "Clusters: found"):
+                self.assertIn(part, txt)
+
+    def test_keep_3k_and_resume(self):
+        gen(self.tmp, '--teams', '9', '--fights', '2', '--keep-3k')
+        path = self.tmp / '9t_2f.json'
+        before = path.read_text()
+        path.write_text(before.replace('"seed": 1', '"seed": 1 '))  # marker: must not be rewritten
+        gen(self.tmp, '--teams', '9', '--fights', '2', '--keep-3k')
+        self.assertNotEqual(path.read_text(), before)
+        gen(self.tmp, '--teams', '9', '--fights', '2', '--keep-3k', '--overwrite')
+        self.assertEqual(path.read_text(), before)
 
     def test_big_matrix_not_summarized(self):
-        path, = run(self.tmp, '--teams', '40', '40', '--fights', '2', '2')
-        self.assertNotIn("...", path.read_text())  # 40 x 40 meets matrix printed fully
+        gen(self.tmp, '--teams', '40', '--fights', '2')
+        self.assertNotIn("...", (self.tmp / '40t_2f.txt').read_text())  # 40 x 40 printed fully
 
     def test_reproducible_with_seed(self):
-        a = run(self.tmp / 'a', '--teams', '10', '12', '--fights', '4', '4')[0].read_text()
-        b = run(self.tmp / 'b', '--teams', '10', '12', '--fights', '4', '4', '--workers', '1')[0].read_text()
-        self.assertEqual(a, b)
+        gen(self.tmp / 'a', '--teams', '10', '11', '--fights', '4')
+        gen(self.tmp / 'b', '--teams', '10', '11', '--fights', '4', '--workers', '1')
+        for name in ('10t_4f.json', '11t_4f.txt'):
+            self.assertEqual((self.tmp / 'a' / name).read_text(), (self.tmp / 'b' / name).read_text())
+
+    def test_shifts(self):
+        quiet(shifts.main, '--teams', '15', '17', '--fights', '4', '--out-dir', str(self.tmp))
+        rep, = load_dir(self.tmp)
+        self.assertEqual((rep['T'], rep['F'], rep['method'], rep['fu']), (15, 4, 'shifts', 7.5))
+        self.assertEqual(len(rep['provenance']['shifts']), 3)
+
+    def test_legacy_txt_roundtrip_convert_merge_compare(self):
+        gen(self.tmp / 'g', '--teams', '7', '8', '--fights', '3')
+        legacy = self.tmp / 'old.txt'  # old multi-entry layout = concatenated .txt reports
+        legacy.write_text((self.tmp / 'g' / '7t_3f.txt').read_text() + (self.tmp / 'g' / '8t_3f.txt').read_text())
+        quiet(convert.main, str(legacy), '--out-dir', str(self.tmp / 'c'))
+        for name in ('7t_3f.txt', '8t_3f.txt'):
+            self.assertEqual((self.tmp / 'c' / name).read_text(), (self.tmp / 'g' / name).read_text())
+
+        # a worse bracket for T = 7 in another dir: merge keeps the better one
+        worse = make_report([[[1, 2, 3, 4], [5, 6, 7]]] * 3, "imported")
+        (self.tmp / 'w').mkdir()
+        (self.tmp / 'w' / '7t_3f.json').write_text(json.dumps(worse))
+        quiet(merge.main, str(self.tmp / 'w'), str(self.tmp / 'g'), '--out-dir', str(self.tmp / 'm'))
+        merged = {r['T']: r for r in load_dir(self.tmp / 'm')}
+        self.assertLess(merged[7]['fu'], worse['fu'])
+        self.assertEqual(merged[7]['provenance']['merged_from'], str(self.tmp / 'g'))
+
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            compare.main([str(legacy), str(self.tmp / 'm')])
+        self.assertIn("T = 7, F = 3: Fu same; bracket same", out.getvalue())
+
+    def test_table(self):
+        gen(self.tmp / 'g', '--teams', '7', '8', '--fights', '2')
+        hist = make_report([[[1, 2, 3, 4], [5, 6, 7]]] * 2, "imported")
+        (self.tmp / 'h').mkdir()
+        (self.tmp / 'h' / 'year_7t_2f.json').write_text(json.dumps(hist))
+        quiet(table.main, str(self.tmp / 'h'), '--vs', str(self.tmp / 'g'), '-o', str(self.tmp / 't.csv'))
+        r, = csv.DictReader((self.tmp / 't.csv').open())
+        vs = json.loads((self.tmp / 'g' / '7t_2f.json').read_text())
+        self.assertEqual((r['name'], r['T'], r['F'], float(r['fu'])), ('year_7t_2f', '7', '2', hist['fu']))
+        self.assertEqual((r['vs_name'], float(r['vs_fu'])), ('7t_2f', vs['fu']))
+        self.assertEqual(float(r['meets']), hist['calibrated']['meets'])
+        self.assertAlmostEqual(float(r['fu_diff']), hist['fu'] - vs['fu'])
+
+    def test_check_detects_tampering(self):
+        gen(self.tmp, '--teams', '7', '--fights', '2')
+        path = self.tmp / '7t_2f.json'
+        self.assertEqual(quiet(check.main, str(path)), 0)
+        rep = json.loads(path.read_text())
+        rep['fu'] += 1
+        path.write_text(json.dumps(rep))
+        self.assertEqual(quiet(check.main, str(path)), 1)
+
+    def test_stated_fu_must_match(self):
+        gen(self.tmp, '--teams', '7', '--fights', '2')
+        text = (self.tmp / '7t_2f.txt').read_text()
+        fu = json.loads((self.tmp / '7t_2f.json').read_text())['fu']
+        with self.assertRaises(ValueError):
+            parse_legacy_txt(text.replace(f"Fu = {fu} (", "Fu = 0.5 (", 1))
 
 
 if __name__ == '__main__':

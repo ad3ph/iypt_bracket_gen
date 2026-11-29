@@ -1,0 +1,55 @@
+{
+  "format": "iypt-bracket-report/1",
+  "T": 6,
+  "F": 2,
+  "rooms": 2,
+  "fu": 7.6,
+  "bracket": [
+    [[2, 5, 1], [4, 6, 3]],
+    [[3, 2, 6], [5, 1, 4]]
+  ],
+  "method": "genetic",
+  "provenance": {
+    "source": "brackets_history/iypt_new_brackets/results_6t_2f.txt",
+    "attempts": 500,
+    "best_fu": [7.6, 7.6, 7.6, 7.6, 7.6],
+    "median_fu": 7.6
+  },
+  "fu_params": {
+    "id": "fu-v1-728fd7286828",
+    "calibration": {"meets": 0.5, "four_teams_total": 2, "first_roles": 1, "room_visits": 1, "consequent_fours": 1},
+    "weights": {"meets": 3, "four_teams_total": 3, "first_roles": 0.2, "room_visits": 0.1, "consequent_fours": 0.2}
+  },
+  "coefficients": {
+    "meets": 4.0,
+    "four_teams_total": 0.0,
+    "first_roles": 6,
+    "room_visits": 4,
+    "consequent_fours": 0
+  },
+  "calibrated": {
+    "meets": 2.0,
+    "four_teams_total": 0.0,
+    "first_roles": 6,
+    "room_visits": 4,
+    "consequent_fours": 0
+  },
+  "per_team": {
+    "four_team_fights": [0, 0, 0, 0, 0, 0],
+    "first_reporter": [0, 1, 1, 1, 1, 0],
+    "first_opponent": [1, 1, 0, 0, 1, 1],
+    "first_reviewer": [1, 0, 1, 1, 0, 1],
+    "first_observer": [0, 0, 0, 0, 0, 0],
+    "consequent_fours": [0, 0, 0, 0, 0, 0],
+    "room_visits": [[1, 2, 1, 0, 1, 1], [1, 0, 1, 2, 1, 1]]
+  },
+  "clusters": [[1, 3], [2, 4], [5, 6]],
+  "meets_matrix": [
+    [0, 1, 0, 1, 2, 0],
+    [1, 0, 1, 0, 1, 1],
+    [0, 1, 0, 1, 0, 2],
+    [1, 0, 1, 0, 1, 1],
+    [2, 1, 0, 1, 0, 0],
+    [0, 1, 2, 1, 0, 0]
+  ]
+}

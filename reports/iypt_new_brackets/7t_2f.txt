@@ -1,0 +1,57 @@
+T = 7, F = 2
+Fu = 14.754 (best of 500 genetic attempts, seed unknown; best 5 Fu: [14.754, 14.754, 14.754, 14.754, 14.754]; median Fu: 14.754)
+bracket = [[[1, 5, 4, 6], [2, 7, 3]], [[3, 6, 7, 5], [4, 2, 1]]]
+
+Bracket for 7 teams and 2 fights
+You will need 2 rooms and 1 four-team fights will happen
+Teams participating: ['A', 'B', 'C', 'D', 'E', 'F', 'G']
+	Room 1	|	Room 2	|
+FIGHT 1:
+	 1 5 4 6 	|	 2 7 3 	|
+FIGHT 2:
+	 3 6 7 5 	|	 4 2 1 	|
+Fu =  14.754
+
+FU METRIC RESULTS
+Meets matrix
+[[0 1 0 2 1 1 0]
+ [1 0 1 1 0 0 1]
+ [0 1 0 0 1 1 2]
+ [2 1 0 0 1 1 0]
+ [1 0 1 1 0 2 1]
+ [1 0 1 1 2 0 1]
+ [0 1 2 0 1 1 0]]
+
+Team           |  A B C D E F G
+4-Team Fights  |  1 0 1 1 2 2 1
+First reporter |  1 1 1 1 0 0 0
+First opponent |  0 1 0 0 1 1 1
+First reviewer |  1 0 1 1 0 0 1
+First observer |  0 0 0 0 1 1 0
+Room 1         |  1 0 1 1 2 2 1
+Room 2         |  1 2 1 1 0 0 1
+Consequent 4TF |  0 0 0 0 1 1 0
+
+Uncalibrated coefficients:
+Meets =  6.0
+Four-Team fights =  0.559
+First roles =  7
+Room visits =  6
+Consequent Four-Team fights =  2
+
+Calibrated coefficients:
+Meets =  3.0
+Four-Team fights =  1.118
+First roles =  7
+Room visits =  6
+Consequent Four-Team fights =  2
+
+Weights are  {'meets': 3, 'four_teams_total': 3, 'first_roles': 0.2, 'room_visits': 0.1, 'consequent_fours': 0.2}
+
+Fu = 14.754
+
+(coefficients are calibrated such way that a perfect bracket has Fu = 0 and a bracket with one basic disturbance with WEIGHT = 1 has Fu = 1)
+
+Clusters: found 3 clusters: 1, 3 (2 teams); 2, 5 (2 teams); 4, 7 (2 teams)
+================================================================================
+

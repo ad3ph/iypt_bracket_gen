@@ -17,18 +17,20 @@ Small tables (perms x perms and perms) are computed with numpy, then an exact
 branch-and-bound search finds the best combo without building the full
 (perms, perms, perms) cube, so memory stays ~O(perms**2).
 """
-import contextlib
-import io
+import argparse
 import sys
 from itertools import permutations
 from pathlib import Path
 
-import numpy as np
-import tqdm
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
 
-from check_clusters import check_bracket
-from check_fu import CALIBRATION_COEFFICIENTS, WEIGHTS, Bracket, FuMetric
+import numpy as np  # noqa: E402
+import tqdm  # noqa: E402
 
+from src.params import CALIBRATION_COEFFICIENTS, WEIGHTS  # noqa: E402
+from src.report import make_report, save_report  # noqa: E402
+from src.run import Bracket, FuMetric  # noqa: E402
 
 
 def build_list(Ds, T, F):
@@ -171,59 +173,52 @@ def solve(T, F):
     assert br_fu.room_visits_coef == V[a] + V[b] + V[c]
     assert br_fu.four_team_fights_coef == ref_fu.four_team_fights_coef
     assert br_fu.consequent_fours_coef == ref_fu.consequent_fours_coef
-    print({"br": br.print(), "fu": br.fu, "shifts": (D1, D2, D3), "fu_rep": br.show_fu_results()})
     return dict(T=T, F=F, fu=br.fu, search_score=best, shifts=(D1, D2, D3), bracket=bracket_list)
 
 
-if __name__ == "__main__":
-    F = 5
-    out_path = Path(__file__).with_name("output.txt")
-    with open(out_path, "w") as out:
-        for T in range(54, 58, 3):
+def main(argv=None):
+    par = argparse.ArgumentParser(description=__doc__ + """
+Writes one report pair <out-dir>/<T>t_<F>f.{json,txt} per T (see src/report.py).
+T not divisible by 3 is skipped. Memory grows like P**2, P = (T/3 - 1)! / (T/3 - F)!.
+
+Examples:
+    python tools/shifts.py --teams 15 42 --fights 5
+    python tools/shifts.py --teams 54 57 --fights 5 --out-dir reports/shifts_big
+""", formatter_class=argparse.RawDescriptionHelpFormatter)
+    par.add_argument('--teams', type=int, nargs='+', required=True, metavar='T',
+                     help='T or T_MIN T_MAX, inclusive; only multiples of 3 are used')
+    par.add_argument('--fights', type=int, nargs='+', default=[5], metavar='F',
+                     help='F or F_MIN F_MAX, inclusive (default: 5)')
+    par.add_argument('--out-dir', type=Path, default=ROOT / 'reports' / 'shifts',
+                     help='where to write the reports (default: reports/shifts)')
+    par.add_argument('--overwrite', action='store_true', help='recompute reports already in --out-dir')
+    args = par.parse_args(argv)
+    if len(args.teams) > 2 or len(args.fights) > 2:
+        raise SystemExit("--teams / --fights: give one value or MIN MAX")
+
+    paths = []
+    for F in range(args.fights[0], args.fights[-1] + 1):
+        for T in range(args.teams[0], args.teams[-1] + 1):
+            if T % 3:
+                continue
+            if T // 3 < F:
+                print(f"T = {T}, F = {F}: not enough rooms for {F} distinct shifts, skipped")
+                continue
+            path = args.out_dir / f"{T}t_{F}f.json"
+            if path.exists() and not args.overwrite:
+                print(f"T = {T}, F = {F}: {path} exists, skipped")
+                paths.append(path)
+                continue
             res = solve(T, F)
-            out.write(f"T = {res['T']}, F = {res['F']}\n")
-            out.write(f"Fu = {res['fu']} (search score without first roles = {res['search_score']})\n")
-            out.write(f"shifts = {res['shifts']}\n")
-            out.write(f"bracket = {res['bracket']}\n\n")
+            rep = make_report(res['bracket'], "shifts",
+                              dict(shifts=[list(d) for d in res['shifts']],
+                                   search_score=float(res['search_score'])),
+                              T, F, expected_fu=res['fu'])
+            paths.append(save_report(rep, args.out_dir))
+            print(f"T = {T}, F = {F}: Fu = {res['fu']}", flush=True)
+    print(f"{len(paths)} reports in {args.out_dir}")
+    return paths
 
-            # full Fu report (matrices and tables), without numpy's "..." summarizing
-            br = Bracket(T, F)
-            br.from_list(res['bracket'])
-            br.fu = res['fu']
-            report = io.StringIO()
-            with contextlib.redirect_stdout(report), \
-                    np.printoptions(threshold=sys.maxsize, linewidth=sys.maxsize):
-                br.print()  # table-like bracket: rooms as columns, one row per fight
-                print()
-                br.show_fu_results()
-            out.write(report.getvalue() + "\n")
 
-            # teams that never play each other (check_clusters.py)
-            clusters = check_bracket(res['bracket'], F, T)
-            cl_report = [", ".join(str(t) for t in x) + f" ({len(x)} teams)" for x in clusters]
-            out.write(f"Clusters: found {len(clusters)} clusters: {'; '.join(cl_report)}\n")
-            out.write("=" * 80 + "\n\n")
-            out.flush()
-    print(f"Results saved to {out_path}")
-
-#########")
-# br_ref = Bracket(T, F)
-# # br_ref.from_list(
-# #     [[[1, 7, 13],  [2, 8, 14],  [3, 9, 15],  [4, 10, 16], [5, 11, 17], [6, 12, 18]],  # SF № 1
-# #     [[12, 17, 4], [7, 18, 5],  [8, 13, 6],  [9, 14, 1],  [10, 15, 2], [11, 16, 3]],  # SF № 2
-# #     [[15, 6, 11], [16, 1, 12], [17, 2, 7],  [18, 3, 8],  [13, 4, 9],  [14, 5, 10]],  # SF № 3
-# #     [[2, 9, 18],  [3, 10, 13], [4, 11, 14], [5, 12, 15], [6, 7, 16],  [1, 8, 17]],   # SF № 4
-# #     [[8, 16, 5],  [9, 17, 6],  [10, 18, 1], [11, 13, 2], [12, 14, 3], [7, 15, 4]],   # SF № 5
-# #     ]
-# # ) # Нашёл Илья в книжке из 2013
-# # br_ref.from_list([[[1, 7, 13], [2, 8, 14], [3, 9, 15], [4, 10, 16], [5, 11, 17], [6, 12, 18]], [[17, 6, 10], [18, 1, 11], [13, 2, 12], [14, 3, 7], [15, 4, 8], [16, 5, 9]], [[7, 15, 5], [8, 16, 6], [9, 17, 1], [10, 18, 2], [11, 13, 3], [12, 14, 4]], [[4, 10, 13], [5, 11, 14], [6, 12, 15], [1, 7, 16], [2, 8, 17], [3, 9, 18]], [[17, 3, 7], [18, 4, 8], [13, 5, 9], [14, 6, 10], [15, 1, 11], [16, 2, 12]]]) # Сгенерил Артем случайными сдвигами
-# br_ref.from_list([
-#     [[4, 18, 13], [8, 6, 14],  [2, 5, 9],   [16, 10, 12], [17, 7, 11], [1, 15, 3]],
-#     [[7, 8, 2],   [13, 12, 1], [5, 18, 17], [14, 15, 4],  [9, 16, 6],  [11, 3, 10]],
-#     [[1, 10, 17], [3, 2, 18],  [13, 16, 8], [11, 14, 5],  [9, 15, 7],  [6, 4, 12]],
-#     [[15, 12, 5], [2, 1, 14],  [10, 7, 6],  [8, 9, 18],   [17, 13, 3], [16, 11, 4]],
-#     [[14, 17, 16], [4, 3, 9],  [12, 2, 11], [15, 6, 13],  [10, 5, 8],  [18, 1, 7]],
-# ])
-# br_ref.find_fu()
-# br_ref.print()
-# print({"br_ref": br_ref.print(), "fu": br_ref.fu, "fu_rep": br_ref.show_fu_results()})
+if __name__ == "__main__":
+    main()
